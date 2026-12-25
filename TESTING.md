@@ -1,6 +1,6 @@
 # Geliştirme doğrulaması
 
-Bu dosya ürün doğrulama raporu değildir; teslim öncesi teknik smoke test sonuçlarını kaydeder. Sağlık, e-ticaret ve kamu sitelerindeki gerçek doğrulama çalışması ayrıca yapılmalıdır.
+Bu dosya ürün doğrulama raporu değildir; teslim öncesi teknik smoke test sonuçlarını kaydeder. Gerçek sitelerdeki doğrulama sonuçları `README.md` dosyasındadır.
 
 > 1-4. bölümler v1.1.1 sürümünde kaydedilmiştir. v1.2.0 sonuçları 5. bölümdedir; kurallar değiştiği için iki sürümün skorları karşılaştırılmamalıdır.
 
@@ -87,11 +87,12 @@ v1.2.0 ile bir hastane sitesinde (`samsunsehir.saglik.gov.tr`) üç tam analiz y
 
 Düzeltmeler taklit Gemini yanıtıyla Chromium'da test edildi.
 
-## Henüz yapılmayanlar
+## Gerçek site testleri
 
-- Üç gerçek sitede rapor üretimi
-- Aynı sayfada üç LLM tekrarının sapma ölçümü
-- Klavye ve ekran okuyucu ile manuel görev
-- Büyükanne ve Gece 3 Acil Durum senaryoları
+Üç sitenin raporu, tutarlılık, halüsinasyon, manuel karşılaştırma ve senaryo sonuçları `README.md` dosyasının "Doğrulama sonuçları" bölümündedir.
 
-Bu maddeler gerçek kullanıcı, seçilen test siteleri ve geçerli Gemini API anahtarı gerektirir.
+## Yapılmayanlar
+
+- Menü düğmesi, site ağacı ve arama simgesinin ekran okuyucuyla dinlenmesi
+- Telefon numarası görevinin yalnızca ekran okuyucuyla tamamlanması
+- v1.2.1 ile aynı sayfada aynı modelle üç ayrı analiz

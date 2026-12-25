@@ -7,12 +7,14 @@ Evidence UX Auditor, açık olan web sayfasını iki bağımsız katmanda denetl
 
 Temel kural: **Kanıtı olmayan bulgu kullanıcıya gösterilmez.**
 
+![Hastane sitesinde vurgulanan bulgu ve eklenti paneli](docs/vurgulama.png)
+
 ## Kurulum
 
 1. Chrome'da `chrome://extensions` adresini açın.
 2. Sağ üstteki **Geliştirici modu** seçeneğini açın.
 3. **Paketlenmemiş öğe yükle** düğmesine basın.
-4. `evidence-ux-auditor` klasörünü seçin.
+4. İçinde `manifest.json` bulunan bu proje klasörünü seçin.
 5. Denetlemek istediğiniz herkese açık sayfayı açın.
 6. Araç çubuğundaki uzantı simgesine tıklayın. Rapor Chrome yan panelinde açılır.
 7. İlk analizde Chrome'un gösterdiği **site verilerini okuma/değiştirme** izin penceresini onaylayın. Bu izin, denetim kodunu açık web sayfasına yükleyebilmek için gereklidir.
@@ -206,19 +208,131 @@ API anahtarı rapora hiçbir zaman dahil edilmez.
 
 ## Doğrulama sonuçları
 
-Henüz yapılmadı. Üç sitenin raporu, tutarlılık sapması, manuel karşılaştırma tablosu, halüsinasyon oranı ile Büyükanne ve Gece 3 testlerinin sonuçları buraya eklenecektir. Teknik testler `TESTING.md` dosyasındadır.
+Testler 25 Aralık 2026'da yapıldı. Kullanılan raporlar `reports/` klasöründedir.
+
+### Analiz edilen siteler
+
+| Kategori | Site | Model | Deterministik | Norman | Toplam | Rapor |
+|---|---|---|---:|---:|---:|---|
+| Sağlık | samsunsehir.saglik.gov.tr | Gemini 3.8 Flash | 40 | 73 | 53 | `reports/saglik.json` |
+| E-ticaret | hepsiburada.com | Gemini 3.5 Flash-Lite | 40 | 86 | 58 | `reports/eticaret.json` |
+| Kamu | samsun.bel.tr | Gemini 3.5 Flash-Lite | 39 | 82 | 56 | `reports/kamu.json` |
+
+Gemini 3.8 Flash yoğunluk nedeniyle yanıt vermediği için e-ticaret ve kamu siteleri Flash-Lite ile analiz edildi. Farklı modellerin Norman skorları birbiriyle karşılaştırılmamalıdır; nedeni aşağıdaki model karşılaştırmasındadır.
+
+### a) Tutarlılık testi
+
+Hastane ana sayfası v1.2.0 ve Gemini 3.8 Flash ile üç kez analiz edildi (`reports/tutarlilik/`). Her analizde 3 LLM tekrarından 2'si tamamlandı, biri 503 yoğunluk hatasıyla kayboldu.
+
+| | 1. analiz | 2. analiz | 3. analiz | Sapma |
+|---|---:|---:|---:|---:|
+| Deterministik | 40 | 40 | 40 | 0 |
+| Norman | 73 | 72 | 69 | 4 |
+| Toplam | 53 | 53 | 52 | 1 |
+
+Genel skorların sapması 10 puanın altındadır. Son sürümle alınan raporlarda ise tek analizin üç tekrarı arasında bazı **ilke** puanları 10 puandan fazla saptı:
+
+| Rapor | İlke | Tekrar puanları | Sapma | Kullanılan medyan |
+|---|---|---|---:|---:|
+| Sağlık (3.8 Flash) | Sağlarlık | 65, 70, 80 | 15 | 70 |
+| Kamu (Flash-Lite) | Kısıtlar | 90, 75, 70 | 20 | 75 |
+| Kamu (Flash-Lite) | Sağlarlık | 85, 80, 70 | 15 | 80 |
+
+**Olası neden:** Model aynı kanıtın farklı yönlerine ağırlık veriyor. Sağlık raporunda iki tekrar buton gibi kullanılan bağlantıları sorun saydı, üçüncüsü imleç ve rollerin tanımlı olmasını olumlu buldu. Kamu raporunda ise model, kısıt kanıtı az olduğu hâlde `null` döndürmek yerine puan verdi.
+
+**Çözüm:** Üç tekrarın medyanı kullanılır, sapma raporda ve panelde gösterilir, yalnızca çoğunluğun bulduğu sorunlar listelenir. Bu yöntem sapmanın sonuca etkisini azaltır, sapmayı yok etmez.
+
+### Model karşılaştırması
+
+Aynı hastane sayfası iki modelle analiz edildi (`reports/saglik.json`, `reports/ek/saglik-flash-lite.json`):
+
+| | 3.8 Flash | 3.5 Flash-Lite |
+|---|---:|---:|
+| Norman skoru | 73 | 88 |
+| Tekrarlar arası skor sapması | 7 | 2 |
+| Gösterilen Norman bulgusu | 2 | 0 |
+
+Flash-Lite daha tutarlıydı, ancak deterministik katmanın kritik saydığı adsız menü düğmesini bulgu olarak yazmadı. Düşük sapma tek başına doğruluk kanıtı değildir.
+
+### b) Manuel karşılaştırma
+
+Hastane ana sayfasında klavyeyle gezinme ve telefon numarasını bulma görevi denendi. Ekran okuyucu olarak Windows Ekran Okuyucusu kullanıldı.
+
+**Kapsam sınırı:** Ekran okuyucu denemesi kısa tutuldu. Adı olan bağlantılar dinlendi; menü düğmesi, site ağacı ve arama simgesinde ne okunduğu kaydedilmedi. Telefon numarası görevi ekran okuyucuyla değil, gözle tamamlandı.
+
+| Gözlem | Elle | Araç | Sonuç |
+|---|---|---|---|
+| Menü düğmesinin erişilebilir adı yok | Yanında "MENU" yazıyor, düğmeye bağlı değil | Kritik bulgu | Yakaladı |
+| Site ağacı ve arama bağlantılarının adı yok | Yalnızca simge görünüyor | Yüksek bulgu | Yakaladı |
+| Kontrast 4,47 ve 3,86 (eşik 4,5) | Ayrıca ölçülmedi | Yüksek bulgu | Yakaladı |
+| Menü `Enter` ile açılmıyor | Sorun | Yok | **Kaçırdı** |
+| "Yemek Listesi" görseli kırık | Sorun | Yok | **Kaçırdı** |
+| Telefon numarası sayfanın en altında | Sorun | Yok | **Kaçırdı** |
+| Yaşlı kullanıcı için görsel ve simge az | Sorun | Yok | **Kaçırdı** |
+| Logo bağlantısının adı yok (v1.2.0, LLM) | Ekran okuyucu "Samsun Şehir Hastanesi" okuyor | 2 ham bulgu, panelde gösterilmedi | **Yanlış alarm**, v1.2.1'de düzeltildi |
+| Kayan haber bağlantısı 24 pikselden küçük (3 analizin 1'inde) | Ölçülen boyut 366×132 px | Yüksek bulgu | **Yanlış alarm**, büyük olasılıkla ölçüm animasyon sırasında yapıldı |
+| Klavye odağı çerçeveyle görünüyor | Sorun yok | Ölçmüyor | Kapsam dışı |
+
+![Klavye odağının Türkçe düğmesinde görünmesi](docs/klavye-odagi.png)
+
+### c) Halüsinasyon kontrolü
+
+Yedi LLM analizindeki 37 ham bulgunun tamamı incelendi:
+
+| | Sayı | Oran |
+|---|---:|---:|
+| Sayfada olmayan öğeye işaret eden bulgu | 0 | %0 |
+| Öğe var, iddia yanlış | 3 | %8,1 |
+| İddiası doğrulanamayan veya anlamsız | 2 | %5,4 |
+| Kullanıcıya gösterilen bulgu | 8 | %21,6 |
+
+- **Yanlış iddialar:** Logo bağlantısının adı olmadığı (2 kez) ve belediye sitesinde "Open menu" etiketi olan düğmenin adının eksik olduğu (1 kez).
+- **Doğrulanamayan veya anlamsız:** e-Nabız bağlantısında ad tekrarı ve Hepsiburada'da görünmeyen 0×0 piksellik bir öğe.
+- Öğenin varlığı eklenti tarafından canlı sayfada denetlendi. İddiaların doğruluğu, rapordaki HTML kanıtı ve axe-core sonuçlarıyla karşılaştırılarak kontrol edildi; her bulgu ayrıca sayfada tek tek elle denenmedi.
+- Gösterilen 8 bulgunun hepsi axe-core tarafından da bulundu. Beş sorunlu bulgunun hiçbiri çoğunluk kuralını geçemediği için kullanıcıya gösterilmedi.
+
+### d) Büyükanne ve Gece 3 testleri (sağlık sitesi)
+
+| Senaryo | Elle gözlem | Aracın yakaladığı | Aracın kaçırdığı |
+|---|---|---|---|
+| **Büyükanne** | Yaşlı biri için yeterli görsel ve simge yok | Simge bağlantılarının ve menü düğmesinin adsız olması, düşük kontrast | Görsel yönlendirme eksikliği, kırık görsel |
+| **Gece 3 acil durum** | Telefon ilk ekranda yok, en alta inmek gerekiyor. Numara açık yazılmış ve yaklaşık 4-5 saniyede bulundu | Menü düğmesinin adsız olması | Telefonun ilk ekranda olmaması, menünün klavyeyle açılmaması |
+
+Araç öğeleri tek tek değerlendiriyor; "acil durumdaki biri neye ihtiyaç duyar" sorusunu soramıyor. Numaranın acil servise mi, genel santrale mi ait olduğu testte kaydedilmedi. Süre tek kişiyle ve kronometresiz ölçüldü.
+
+### Güvenlik engelinin gerçek sitede denenmesi
+
+Hastanenin "Randevu Alma İşlemleri" sayfasında LLM katmanı otomatik engellendi ve Gemini'ye veri gönderilmedi (`reports/ek/saglik-randevu-engellendi.json`). Sayfa herkese açık bir bilgi sayfasıydı, yani engel burada gereğinden temkinli davrandı. Kişisel sağlık verisi gönderme riskine karşı bu davranış bilerek korundu.
 
 ## Bilinen sınırlamalar
 
 - Shadow DOM ve çapraz kökenli iframe içindeki öğeler her zaman vurgulanamayabilir.
 - Otomatik erişilebilirlik testleri manuel klavye ve ekran okuyucu testinin yerini tutmaz.
 - Medyan, LLM sapmasını azaltır ama ortadan kaldırmaz.
+- Klavyeyle çalışmayan öğeler, kırık görseller ve önemli bilginin sayfadaki yeri denetlenmez.
+- Kayan içerikte animasyon sırasında yapılan ölçüm yanlış alarm üretebilir.
+- Gemini isteği için süre sınırı yoktur. Yanıt gelmezse paneli kapatıp analizi yeniden başlatmak gerekir.
+- Yan panel sayfayı daralttığı için site mobil görünüme geçebilir; sonuçlar pencere genişliğine bağlıdır.
+- axe-core bulgu başlıkları İngilizcedir.
 - Hover, odak, yükleme ve form hata durumları gözlemlenmez; Geri Bildirim ilkesi çoğu sayfada puanlanamayabilir.
 - Kişi adı gibi sayfada düz metin olarak görünen kişisel veriler otomatik tanınamaz; yalnızca herkese açık sayfalar analiz edilmelidir.
 - Herkese açık randevu sayfalarında da LLM katmanı güvenlik nedeniyle engellenir; yalnızca deterministik analiz çalışır.
 - Risk algılama, oturum açılmış durumu kesin olarak kanıtlayamaz.
 - Dinamik sayfada analizden sonra DOM değişirse eski seçici artık bulunamayabilir.
 - Norman analizi yalnızca toplanan görünür kanıtlarla sınırlıdır; gerçek kullanıcı araştırmasının yerine geçmez.
+
+## Proje yapısı
+
+```text
+manifest.json        Eklenti tanımı ve izinler
+background.js        Yan paneli açan servis
+page-auditor.js      Sayfadaki ölçümler, risk kontrolü, kanıt paketi, vurgulama
+sidepanel.*          Panel arayüzü, skorlama, Gemini isteği, JSON dışa aktarma
+axe.min.js           axe-core kütüphanesi
+reports/             Üç sitenin raporu, tutarlilik/ ve ek/ alt klasörleri
+docs/                Ekran görüntüleri ve yansıtma notu
+TESTING.md           Teknik test kayıtları
+```
 
 ## Bağımlılık
 
