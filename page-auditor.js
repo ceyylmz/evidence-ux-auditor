@@ -70,20 +70,27 @@
   const isEditable = (element) => Boolean(element?.isContentEditable || element?.closest?.(EDITABLE));
 
   // Öğenin metnini okur; kullanıcının değer girebildiği alt öğeleri hiç ziyaret etmez.
-  function readableText(element, limit = 140) {
+  // includeLabels: içteki görsel alt metni, aria-label ve svg başlığı da eklenir (erişilebilir ad için).
+  function readableText(element, limit = 140, includeLabels = false) {
     if (!element || isEditable(element)) return '';
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         if (node.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
         if (isEditable(node) || node.matches('script,style,noscript,template,output')) return NodeFilter.FILTER_REJECT;
         const style = getComputedStyle(node);
-        return style.display === 'none' || style.visibility === 'hidden' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+        if (style.display === 'none' || style.visibility === 'hidden') return NodeFilter.FILTER_REJECT;
+        if (includeLabels && node.getAttribute('aria-hidden') === 'true') return NodeFilter.FILTER_REJECT;
+        return includeLabels && labelOf(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
       }
     });
     let text = '';
     // Maskeleme kısaltmadan önce yapılır; pay bırakmak yarım kalan numaraların maskesiz geçmesini önler.
-    while (walker.nextNode() && text.length < limit + 200) text += ` ${walker.currentNode.nodeValue}`;
+    while (walker.nextNode() && text.length < limit + 200) text += ` ${walker.currentNode.nodeType === Node.TEXT_NODE ? walker.currentNode.nodeValue : labelOf(walker.currentNode)}`;
     return safeText(text, limit);
+  }
+
+  function labelOf(node) {
+    return node.getAttribute('aria-label') || (node.matches('img,area') ? node.getAttribute('alt') || node.getAttribute('title') : '') || '';
   }
 
   // İzin listesi: burada olmayan hiçbir öznitelik (value, data-*, aria-valuetext, on* ...) dışarı çıkmaz.
@@ -122,7 +129,7 @@
     if (element.getAttribute('alt')) return safeText(element.getAttribute('alt'), 100);
     // Düğme türündeki input'larda value kullanıcı verisi değil, düğmenin görünen etiketidir.
     if (element.matches('input[type="submit"],input[type="button"],input[type="reset"]')) return safeText(element.getAttribute('value'), 100);
-    return readableText(element, 100) || safeText(element.getAttribute('title'), 100);
+    return readableText(element, 100, true) || safeText(element.getAttribute('title'), 100);
   }
 
   // Türkçe büyük/küçük harf ve aksan farklarını giderir: "ÇIKIŞ", "Çıkış" ve "cikis" aynı olur.
