@@ -1,0 +1,1829 @@
+{
+  "schemaVersion": "1.2",
+  "generatedAt": "2026-12-25T10:55:52.347Z",
+  "page": {
+    "url": "https://samsunsehir.saglik.gov.tr/",
+    "title": "T.C. Sağlık Bakanlığı",
+    "lang": "tr"
+  },
+  "scoring": {
+    "formula": "deterministic_score × 0.60 + norman_score × 0.40",
+    "severityWeights": {
+      "critical": 30,
+      "high": 20,
+      "medium": 10,
+      "low": 5
+    },
+    "repeatRuleFormula": "min(50, severity_weight × (1 + min(2, log2(instance_count))))",
+    "deterministicFormula": "category_average × 0.60 + weakest_category × 0.40",
+    "deterministic": {
+      "score": 40,
+      "categories": [
+        {
+          "key": "visual",
+          "label": "Görsel / Kontrast",
+          "score": 50,
+          "source": "deterministic"
+        },
+        {
+          "key": "content",
+          "label": "Alternatif İçerik",
+          "score": 100,
+          "source": "deterministic"
+        },
+        {
+          "key": "forms",
+          "label": "Formlar",
+          "score": 100,
+          "source": "deterministic"
+        },
+        {
+          "key": "interaction",
+          "label": "Etkileşim",
+          "score": 0,
+          "source": "deterministic"
+        },
+        {
+          "key": "semantics",
+          "label": "Semantik Yapı",
+          "score": 80,
+          "source": "deterministic"
+        }
+      ]
+    },
+    "norman": {
+      "score": 72,
+      "principles": [
+        {
+          "principle": "Görünürlük",
+          "score": 60,
+          "rationale": "Mobil menü tetikleyicisi (E073) ile arama, site haritası ve logo bağlantıları (E005, E006, E007) erişilebilir bir ada veya görünür bir metne sahip değildir; ekran okuyucular ve kullanıcılar için işlevleri belirsizdir.",
+          "runScores": [
+            60,
+            60
+          ],
+          "deviation": 0
+        },
+        {
+          "principle": "Geri Bildirim",
+          "score": null,
+          "rationale": "Statik tek anlık görüntüde aria-live, aria-expanded, aria-current veya durum mesajı kanıtı bulunmamaktadır.",
+          "runScores": [
+            null,
+            null
+          ],
+          "deviation": null
+        },
+        {
+          "principle": "Kısıtlar",
+          "score": null,
+          "rationale": "Form alanları veya etkileşim kısıtlamalarına dair yeterli kanıt gözlemlenmemiştir.",
+          "runScores": [
+            null,
+            null
+          ],
+          "deviation": null
+        },
+        {
+          "principle": "Eşleme",
+          "score": 85,
+          "rationale": "Mevcut gezinme başlıkları ve bağlantı metinleri bağlama uygun standart etiketler sunmaktadır.",
+          "runScores": [
+            85,
+            85
+          ],
+          "deviation": 0
+        },
+        {
+          "principle": "Tutarlılık",
+          "score": 75,
+          "rationale": "E004 üzerinde button rolü verilmiş a etiketi varken, E073 üzerinde standart button öğesi kullanılmış ve sekme menülerinde bağlantı/div karışımı mevcuttur.",
+          "runScores": [
+            75,
+            75
+          ],
+          "deviation": 0
+        },
+        {
+          "principle": "Sağlarlık / Affordance",
+          "score": 68,
+          "rationale": "Metin ve erişilebilir ada sahip olmayan buton/bağlantı öğeleri işlevlerini ve tıklanabilirlik amaçlarını kullanıcıya net yansıtmamaktadır (E005, E006, E073).",
+          "runScores": [
+            65,
+            70
+          ],
+          "deviation": 5
+        }
+      ]
+    },
+    "total": 53
+  },
+  "deterministic": {
+    "engine": {
+      "name": "axe-core",
+      "version": "4.14.0"
+    },
+    "testedAt": "2026-12-25T10:54:00.804Z",
+    "page": {
+      "url": "https://samsunsehir.saglik.gov.tr/",
+      "title": "T.C. Sağlık Bakanlığı",
+      "lang": "tr"
+    },
+    "stats": {
+      "findings": 31,
+      "axePassRules": 25,
+      "axeIncompleteRules": 2,
+      "rejectedAxeNodesWithoutLiveSelector": 0,
+      "interactiveElementsTested": 68,
+      "axeViolationsOutsideScope": [
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-valid-attr-value",
+        "listitem",
+        "nested-interactive"
+      ]
+    },
+    "findings": [
+      {
+        "id": "det-button-name-1",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "button.rd-mobilepanel_toggle",
+        "evidence": {
+          "html": "<button class=\"rd-mobilepanel_toggle\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-1",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "ul.mobil_baglantilar > li:nth-of-type(1) > a > span",
+        "evidence": {
+          "html": "<span>",
+          "measured": "Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-2",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "ul.mobil_baglantilar > li:nth-of-type(2) > a > span",
+        "evidence": {
+          "html": "<span>",
+          "measured": "Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-3",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "ul.mobil_baglantilar > li:nth-of-type(3) > a > span",
+        "evidence": {
+          "html": "<span>",
+          "measured": "Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-4",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 3.86 (foreground color: #b9d1e0, background color: #31649b, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "ul.nav.tab-menu-list > li:nth-of-type(2) > a",
+        "evidence": {
+          "html": "<a href=\"\">",
+          "measured": "Element has insufficient color contrast of 3.86 (foreground color: #b9d1e0, background color: #31649b, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-heading-order-1",
+        "source": "deterministic",
+        "category": "semantics",
+        "ruleId": "heading-order",
+        "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+        "severity": "medium",
+        "title": "Heading levels should only increase by one",
+        "explanation": "Fix any of the following: Heading order invalid",
+        "selector": "div.tab-pane.fade:nth-of-type(1) > h4",
+        "evidence": {
+          "html": "<h4>",
+          "measured": "Heading order invalid",
+          "expected": "Heading levels should only increase by one",
+          "highlightable": true
+        },
+        "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+      },
+      {
+        "id": "det-heading-order-2",
+        "source": "deterministic",
+        "category": "semantics",
+        "ruleId": "heading-order",
+        "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+        "severity": "medium",
+        "title": "Heading levels should only increase by one",
+        "explanation": "Fix any of the following: Heading order invalid",
+        "selector": "div.owl-item:nth-of-type(5) > div.icons.wow > a > div.shadow > h6",
+        "evidence": {
+          "html": "<h6>",
+          "measured": "Heading order invalid",
+          "expected": "Heading levels should only increase by one",
+          "highlightable": true
+        },
+        "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-1",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "nav.navbar > li:nth-of-type(4) > a",
+        "evidence": {
+          "html": "<a href=\"/siteagaci\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-2",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "li:nth-of-type(5) > a.search-button",
+        "evidence": {
+          "html": "<a class=\"search-button\" href=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-3",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.cloned:nth-of-type(1) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646146/1646146.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-4",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.cloned:nth-of-type(2) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646148/1646148.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-5",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.cloned:nth-of-type(3) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646149/1646149.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-6",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.cloned:nth-of-type(4) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646125/1646125.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-7",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item:nth-of-type(5) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1652626/1652626.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-8",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item:nth-of-type(6) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646142/1646142.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-9",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.active:nth-of-type(7) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646143/1646143.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-10",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item:nth-of-type(8) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646145/1646145.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-11",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item:nth-of-type(9) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646146/1646146.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-12",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item:nth-of-type(10) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646148/1646148.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-13",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item:nth-of-type(11) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646149/1646149.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-14",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item:nth-of-type(12) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646125/1646125.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-15",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.cloned:nth-of-type(13) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1652626/1652626.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-16",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.animated:nth-of-type(14) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646142/1646142.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-17",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.animated:nth-of-type(15) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646143/1646143.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-18",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+        "selector": "div.owl-item.cloned:nth-of-type(16) > div.item > div.post-image > a",
+        "evidence": {
+          "html": "<a href=\"/TR-1646145/1646145.html\" target=\"_self\" title=\"\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-19",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.footer_social_content:nth-of-type(2) > ul.social-network > li:nth-of-type(1) > a",
+        "evidence": {
+          "html": "<a href=\"https://www.facebook.com/samsunsehirhst\" target=\"_blank\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-20",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.footer_social_content:nth-of-type(2) > ul.social-network > li:nth-of-type(2) > a",
+        "evidence": {
+          "html": "<a href=\"https://www.youtube.com/@samsunsehirhst\" target=\"_blank\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-21",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.footer_social_content:nth-of-type(2) > ul.social-network > li:nth-of-type(3) > a",
+        "evidence": {
+          "html": "<a href=\"https://www.instagram.com/samsunsehirhst\" target=\"_blank\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-22",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.footer_social_content:nth-of-type(2) > ul.social-network > li:nth-of-type(4) > a",
+        "evidence": {
+          "html": "<a href=\"https://twitter.com/samsunsehirhst\" target=\"_blank\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-23",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "ul.rd-mobilemenu_ul > li:nth-of-type(1) > a",
+        "evidence": {
+          "html": "<a href=\"/\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-1",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (187.7px by 15.2px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px.",
+        "selector": "h2 > a",
+        "evidence": {
+          "html": "<a href=\"https://samsunism.saglik.gov.tr\" title=\"SAMSUN İL SAĞLIK MÜDÜRLÜĞÜ\" target=\"_blank\">",
+          "measured": "188×15 px; Target has insufficient size (187.7px by 15.2px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      }
+    ]
+  },
+  "llm": {
+    "provider": "google-gemini",
+    "model": "gemini-3.8-flash",
+    "testedAt": "2026-12-25T10:55:52.347Z",
+    "score": 72,
+    "principles": [
+      {
+        "principle": "Görünürlük",
+        "score": 60,
+        "rationale": "Mobil menü tetikleyicisi (E073) ile arama, site haritası ve logo bağlantıları (E005, E006, E007) erişilebilir bir ada veya görünür bir metne sahip değildir; ekran okuyucular ve kullanıcılar için işlevleri belirsizdir.",
+        "runScores": [
+          60,
+          60
+        ],
+        "deviation": 0
+      },
+      {
+        "principle": "Geri Bildirim",
+        "score": null,
+        "rationale": "Statik tek anlık görüntüde aria-live, aria-expanded, aria-current veya durum mesajı kanıtı bulunmamaktadır.",
+        "runScores": [
+          null,
+          null
+        ],
+        "deviation": null
+      },
+      {
+        "principle": "Kısıtlar",
+        "score": null,
+        "rationale": "Form alanları veya etkileşim kısıtlamalarına dair yeterli kanıt gözlemlenmemiştir.",
+        "runScores": [
+          null,
+          null
+        ],
+        "deviation": null
+      },
+      {
+        "principle": "Eşleme",
+        "score": 85,
+        "rationale": "Mevcut gezinme başlıkları ve bağlantı metinleri bağlama uygun standart etiketler sunmaktadır.",
+        "runScores": [
+          85,
+          85
+        ],
+        "deviation": 0
+      },
+      {
+        "principle": "Tutarlılık",
+        "score": 75,
+        "rationale": "E004 üzerinde button rolü verilmiş a etiketi varken, E073 üzerinde standart button öğesi kullanılmış ve sekme menülerinde bağlantı/div karışımı mevcuttur.",
+        "runScores": [
+          75,
+          75
+        ],
+        "deviation": 0
+      },
+      {
+        "principle": "Sağlarlık / Affordance",
+        "score": 68,
+        "rationale": "Metin ve erişilebilir ada sahip olmayan buton/bağlantı öğeleri işlevlerini ve tıklanabilirlik amaçlarını kullanıcıya net yansıtmamaktadır (E005, E006, E073).",
+        "runScores": [
+          65,
+          70
+        ],
+        "deviation": 5
+      }
+    ],
+    "findings": [
+      {
+        "id": "llm-E073-1",
+        "source": "llm",
+        "category": "norman",
+        "principle": "Görünürlük",
+        "rule": "Norman: Görünürlük",
+        "severity": "high",
+        "title": "Mobil Menü Düğmesinde Erişilebilir Ad Yok",
+        "explanation": "Mobil panel tetikleyici düğmesinde (E073) visible_text ve accessible_name boştur; ekran okuyucu kullananlar için kontrolün işlevi anlaşılamaz.",
+        "selector": "button.rd-mobilepanel_toggle",
+        "evidence": {
+          "evidenceId": "E073",
+          "html": "<button class=\"rd-mobilepanel_toggle\">",
+          "measured": "48×48 px; rol=button",
+          "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+          "highlightable": true
+        },
+        "fix": "Düğmeye açık bir aria-label=\"Menüyü Aç\" özniteliği veya görünür metin ekleyin.",
+        "seenInRuns": 2
+      },
+      {
+        "id": "llm-E006-2",
+        "source": "llm",
+        "category": "norman",
+        "principle": "Görünürlük",
+        "rule": "Norman: Görünürlük",
+        "severity": "medium",
+        "title": "Arama Bağlantısında Açıklayıcı İsim Eksik",
+        "explanation": "Arama butonunu temsil eden 'search-button' sınıfındaki bağlantının (E006) accessible_name ve visible_text alanları boştur.",
+        "selector": "li:nth-of-type(5) > a.search-button",
+        "evidence": {
+          "evidenceId": "E006",
+          "html": "<a class=\"search-button\" href=\"\">",
+          "measured": "30×32 px; rol=a",
+          "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+          "highlightable": true
+        },
+        "fix": "Bağlantı içine gizli metin veya aria-label=\"Arama\" özniteliği ekleyin.",
+        "seenInRuns": 2
+      },
+      {
+        "id": "llm-E005-3",
+        "source": "llm",
+        "category": "norman",
+        "principle": "Görünürlük",
+        "rule": "Norman: Görünürlük",
+        "severity": "medium",
+        "title": "Site Ağacı Bağlantısında İsim Bulunmuyor",
+        "explanation": "/siteagaci adresine yönlendiren bağlantının (E005) görünür veya erişilebilir bir adı bulunmamaktadır.",
+        "selector": "nav.navbar > li:nth-of-type(4) > a",
+        "evidence": {
+          "evidenceId": "E005",
+          "html": "<a href=\"/siteagaci\">",
+          "measured": "31×32 px; rol=a",
+          "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+          "highlightable": true
+        },
+        "fix": "Bağlantıya aria-label=\"Site Haritası\" özniteliği veya tanımlayıcı metin ekleyin.",
+        "seenInRuns": 2
+      }
+    ],
+    "consistency": {
+      "method": "Aynı kanıt paketi, ilke başına medyan",
+      "requestedRuns": 3,
+      "completedRuns": 2,
+      "errors": [
+        "3. tekrar: Gemini API hatası (503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      ],
+      "runScores": [
+        71,
+        73
+      ],
+      "scoreDeviation": 2,
+      "maxPrincipleDeviation": 5,
+      "limit": 10,
+      "exceedsLimit": false,
+      "unstableFindingCount": 2
+    },
+    "hallucinationControl": {
+      "scope": "Tüm tekrarların toplamı; yalnızca öğenin varlığı denetlenir, yorumun doğruluğu elle kontrol edilmelidir.",
+      "rawFindingCount": 8,
+      "rejectedFindingCount": 0,
+      "displayedFindingCount": 3,
+      "rejectedRate": 0
+    },
+    "runs": [
+      {
+        "provider": "google-gemini",
+        "model": "gemini-3.8-flash",
+        "testedAt": "2026-12-25T10:54:58.201Z",
+        "score": 71,
+        "principles": [
+          {
+            "principle": "Görünürlük",
+            "score": 60,
+            "rationale": "Mobil menü tetikleyicisi (E073) ile arama, site haritası ve logo bağlantıları (E005, E006, E007) erişilebilir bir ada veya görünür bir metne sahip değildir; ekran okuyucular ve kullanıcılar için işlevleri belirsizdir."
+          },
+          {
+            "principle": "Geri Bildirim",
+            "score": null,
+            "rationale": "Statik tek anlık görüntüde aria-live, aria-expanded, aria-current veya durum mesajı kanıtı bulunmamaktadır."
+          },
+          {
+            "principle": "Kısıtlar",
+            "score": null,
+            "rationale": "Form alanları veya etkileşim kısıtlamalarına dair yeterli kanıt gözlemlenmemiştir."
+          },
+          {
+            "principle": "Eşleme",
+            "score": 85,
+            "rationale": "Mevcut gezinme başlıkları ve bağlantı metinleri bağlama uygun standart etiketler sunmaktadır."
+          },
+          {
+            "principle": "Tutarlılık",
+            "score": 75,
+            "rationale": "E004 üzerinde button rolü verilmiş a etiketi varken, E073 üzerinde standart button öğesi kullanılmış ve sekme menülerinde bağlantı/div karışımı mevcuttur."
+          },
+          {
+            "principle": "Sağlarlık / Affordance",
+            "score": 65,
+            "rationale": "E005, E006 ve E073 gibi tıklanabilir öğelerde görünür metin veya ikonik gösterge adı bulunmaması algılanabilirliği düşürmektedir."
+          }
+        ],
+        "findings": [
+          {
+            "id": "llm-E073-1",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "high",
+            "title": "Mobil Menü Düğmesinde Erişilebilir Ad Yok",
+            "explanation": "Mobil panel tetikleyici düğmesinde (E073) visible_text ve accessible_name boştur; ekran okuyucu kullananlar için kontrolün işlevi anlaşılamaz.",
+            "selector": "button.rd-mobilepanel_toggle",
+            "evidence": {
+              "evidenceId": "E073",
+              "html": "<button class=\"rd-mobilepanel_toggle\">",
+              "measured": "48×48 px; rol=button",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Düğmeye açık bir aria-label=\"Menüyü Aç\" özniteliği veya görünür metin ekleyin."
+          },
+          {
+            "id": "llm-E006-2",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "medium",
+            "title": "Arama Bağlantısında Açıklayıcı İsim Eksik",
+            "explanation": "Arama butonunu temsil eden 'search-button' sınıfındaki bağlantının (E006) accessible_name ve visible_text alanları boştur.",
+            "selector": "li:nth-of-type(5) > a.search-button",
+            "evidence": {
+              "evidenceId": "E006",
+              "html": "<a class=\"search-button\" href=\"\">",
+              "measured": "30×32 px; rol=a",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Bağlantı içine gizli metin veya aria-label=\"Arama\" özniteliği ekleyin."
+          },
+          {
+            "id": "llm-E005-3",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "medium",
+            "title": "Site Ağacı Bağlantısında İsim Bulunmuyor",
+            "explanation": "/siteagaci adresine yönlendiren bağlantının (E005) görünür veya erişilebilir bir adı bulunmamaktadır.",
+            "selector": "nav.navbar > li:nth-of-type(4) > a",
+            "evidence": {
+              "evidenceId": "E005",
+              "html": "<a href=\"/siteagaci\">",
+              "measured": "31×32 px; rol=a",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Bağlantıya aria-label=\"Site Haritası\" özniteliği veya tanımlayıcı metin ekleyin."
+          },
+          {
+            "id": "llm-E007-4",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "medium",
+            "title": "Ana Sayfa Bağlantısında Erişilebilir İsim Yok",
+            "explanation": "Başlıktaki ana sayfa linkinin (E007) visible_text ve accessible_name alanları boştur.",
+            "selector": "div.hospital > div > a",
+            "evidence": {
+              "evidenceId": "E007",
+              "html": "<a href=\"/\">",
+              "measured": "336×55 px; rol=a",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Bağlantıya aria-label=\"Ana Sayfa\" ekleyin veya içerisindeki görsel/öğeye uygun alternatif metin tanımlayın."
+          }
+        ],
+        "usage": {
+          "promptTokenCount": 12230,
+          "candidatesTokenCount": 919,
+          "totalTokenCount": 13149,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 12230
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "hallucinationControl": {
+          "rawFindingCount": 4,
+          "rejectedFindingCount": 0,
+          "displayedFindingCount": 4,
+          "rejectedRate": 0
+        }
+      },
+      {
+        "provider": "google-gemini",
+        "model": "gemini-3.8-flash",
+        "testedAt": "2026-12-25T10:55:50.520Z",
+        "score": 73,
+        "principles": [
+          {
+            "principle": "Görünürlük",
+            "score": 60,
+            "rationale": "Gezinme çubuğunda ve menü tetikleyicisinde metin veya erişilebilir ad içermeyen etkileşimli bağlantı/butonlar bulunmaktadır (E005, E006, E073)."
+          },
+          {
+            "principle": "Geri Bildirim",
+            "score": null,
+            "rationale": "Etkileşim durumları gözlemlenememiştir; durum mesajı, aria-live, aria-current veya ilerleme göstergesi gibi statik bir kanıt bulunmamaktadır."
+          },
+          {
+            "principle": "Kısıtlar",
+            "score": null,
+            "rationale": "Form kısıtlamaları veya kullanıcı hatalarını önlemeye yönelik kısıtlama verisi gözlemlenememiştir."
+          },
+          {
+            "principle": "Eşleme",
+            "score": 85,
+            "rationale": "Bağlantı metinleri ve hedef sayfalar doğrudan kavramsal olarak anlaşılır durumdadır."
+          },
+          {
+            "principle": "Tutarlılık",
+            "score": 75,
+            "rationale": "Sekme öğesi olarak div kullanılması ve bazı sekmelerde rol tab atanmışken diğerlerinde atanmaması gibi iç tutarsızlıklar mevcuttur (E032)."
+          },
+          {
+            "principle": "Sağlarlık / Affordance",
+            "score": 70,
+            "rationale": "Metin ve erişilebilir ada sahip olmayan buton/bağlantı öğeleri işlevlerini ve tıklanabilirlik amaçlarını kullanıcıya net yansıtmamaktadır (E005, E006, E073)."
+          }
+        ],
+        "findings": [
+          {
+            "id": "llm-E005-1",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "medium",
+            "title": "Boş ve Erişilebilir Adı Olmayan Bağlantı",
+            "explanation": "E005 numaralı site haritası bağlantısının görünen metni ve erişilebilir adı boştur.",
+            "selector": "nav.navbar > li:nth-of-type(4) > a",
+            "evidence": {
+              "evidenceId": "E005",
+              "html": "<a href=\"/siteagaci\">",
+              "measured": "31×32 px; rol=a",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Bağlantı içerisine açıklayıcı metin veya 'aria-label=\"Site Haritası\"' eklenmelidir."
+          },
+          {
+            "id": "llm-E006-2",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "medium",
+            "title": "Arama Bağlantısında Erişilebilir İsim Yok",
+            "explanation": "E006 arama butonu sınıfına sahip bağlantıda görünür bir metin ve erişilebilir isim bulunmamaktadır.",
+            "selector": "li:nth-of-type(5) > a.search-button",
+            "evidence": {
+              "evidenceId": "E006",
+              "html": "<a class=\"search-button\" href=\"\">",
+              "measured": "30×32 px; rol=a",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Bağlantıya 'aria-label=\"Arama Yap\"' özelliği veya görünür metin eklenmelidir."
+          },
+          {
+            "id": "llm-E073-3",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "high",
+            "title": "Menü Butonunun Erişilebilir Adı Bulunmuyor",
+            "explanation": "E073 mobil menü butonunun içerisinde metin ve erişilebilir ad yer almamaktadır.",
+            "selector": "button.rd-mobilepanel_toggle",
+            "evidence": {
+              "evidenceId": "E073",
+              "html": "<button class=\"rd-mobilepanel_toggle\">",
+              "measured": "48×48 px; rol=button",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Butona 'aria-label=\"Menüyü Aç\"' eklenmelidir."
+          },
+          {
+            "id": "llm-E032-4",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Tutarlılık",
+            "rule": "Norman: Tutarlılık",
+            "severity": "low",
+            "title": "Sekme Paneline Hatalı Sekme Rolü Tanımlanmış",
+            "explanation": "E032 sekme içeriği barındıran tab-pane öğesine 'role=\"tabpanel\"' yerine 'role=\"tab\"' atanmıştır.",
+            "selector": "#tabmenu156458",
+            "evidence": {
+              "evidenceId": "E032",
+              "html": "<div class=\"tab-pane fade show active\" id=\"tabmenu156458\" role=\"tab\">",
+              "measured": "276×412 px; rol=tab",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "İçerik alanındaki div öğesinin rolü 'tabpanel' olarak güncellenmelidir."
+          }
+        ],
+        "usage": {
+          "promptTokenCount": 12230,
+          "candidatesTokenCount": 875,
+          "totalTokenCount": 13105,
+          "cachedContentTokenCount": 10268,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 12230
+            }
+          ],
+          "cacheTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 10268
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "hallucinationControl": {
+          "rawFindingCount": 4,
+          "rejectedFindingCount": 0,
+          "displayedFindingCount": 4,
+          "rejectedRate": 0
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "det-button-name-1",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "button.rd-mobilepanel_toggle",
+      "evidence": {
+        "html": "<button class=\"rd-mobilepanel_toggle\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-1",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "ul.mobil_baglantilar > li:nth-of-type(1) > a > span",
+      "evidence": {
+        "html": "<span>",
+        "measured": "Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-2",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "ul.mobil_baglantilar > li:nth-of-type(2) > a > span",
+      "evidence": {
+        "html": "<span>",
+        "measured": "Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-3",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "ul.mobil_baglantilar > li:nth-of-type(3) > a > span",
+      "evidence": {
+        "html": "<span>",
+        "measured": "Element has insufficient color contrast of 4.47 (foreground color: #777777, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-4",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 3.86 (foreground color: #b9d1e0, background color: #31649b, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "ul.nav.tab-menu-list > li:nth-of-type(2) > a",
+      "evidence": {
+        "html": "<a href=\"\">",
+        "measured": "Element has insufficient color contrast of 3.86 (foreground color: #b9d1e0, background color: #31649b, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-heading-order-1",
+      "source": "deterministic",
+      "category": "semantics",
+      "ruleId": "heading-order",
+      "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+      "severity": "medium",
+      "title": "Heading levels should only increase by one",
+      "explanation": "Fix any of the following: Heading order invalid",
+      "selector": "div.tab-pane.fade:nth-of-type(1) > h4",
+      "evidence": {
+        "html": "<h4>",
+        "measured": "Heading order invalid",
+        "expected": "Heading levels should only increase by one",
+        "highlightable": true
+      },
+      "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+    },
+    {
+      "id": "det-heading-order-2",
+      "source": "deterministic",
+      "category": "semantics",
+      "ruleId": "heading-order",
+      "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+      "severity": "medium",
+      "title": "Heading levels should only increase by one",
+      "explanation": "Fix any of the following: Heading order invalid",
+      "selector": "div.owl-item:nth-of-type(5) > div.icons.wow > a > div.shadow > h6",
+      "evidence": {
+        "html": "<h6>",
+        "measured": "Heading order invalid",
+        "expected": "Heading levels should only increase by one",
+        "highlightable": true
+      },
+      "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-1",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "nav.navbar > li:nth-of-type(4) > a",
+      "evidence": {
+        "html": "<a href=\"/siteagaci\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-2",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "li:nth-of-type(5) > a.search-button",
+      "evidence": {
+        "html": "<a class=\"search-button\" href=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-3",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.cloned:nth-of-type(1) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646146/1646146.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-4",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.cloned:nth-of-type(2) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646148/1646148.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-5",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.cloned:nth-of-type(3) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646149/1646149.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-6",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.cloned:nth-of-type(4) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646125/1646125.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-7",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item:nth-of-type(5) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1652626/1652626.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-8",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item:nth-of-type(6) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646142/1646142.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-9",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.active:nth-of-type(7) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646143/1646143.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-10",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item:nth-of-type(8) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646145/1646145.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-11",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item:nth-of-type(9) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646146/1646146.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-12",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item:nth-of-type(10) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646148/1646148.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-13",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item:nth-of-type(11) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646149/1646149.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-14",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item:nth-of-type(12) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646125/1646125.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-15",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.cloned:nth-of-type(13) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1652626/1652626.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-16",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.animated:nth-of-type(14) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646142/1646142.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-17",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.animated:nth-of-type(15) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646143/1646143.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-18",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has an empty ti",
+      "selector": "div.owl-item.cloned:nth-of-type(16) > div.item > div.post-image > a",
+      "evidence": {
+        "html": "<a href=\"/TR-1646145/1646145.html\" target=\"_self\" title=\"\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-19",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.footer_social_content:nth-of-type(2) > ul.social-network > li:nth-of-type(1) > a",
+      "evidence": {
+        "html": "<a href=\"https://www.facebook.com/samsunsehirhst\" target=\"_blank\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-20",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.footer_social_content:nth-of-type(2) > ul.social-network > li:nth-of-type(2) > a",
+      "evidence": {
+        "html": "<a href=\"https://www.youtube.com/@samsunsehirhst\" target=\"_blank\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-21",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.footer_social_content:nth-of-type(2) > ul.social-network > li:nth-of-type(3) > a",
+      "evidence": {
+        "html": "<a href=\"https://www.instagram.com/samsunsehirhst\" target=\"_blank\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-22",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.footer_social_content:nth-of-type(2) > ul.social-network > li:nth-of-type(4) > a",
+      "evidence": {
+        "html": "<a href=\"https://twitter.com/samsunsehirhst\" target=\"_blank\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-23",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "ul.rd-mobilemenu_ul > li:nth-of-type(1) > a",
+      "evidence": {
+        "html": "<a href=\"/\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-1",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (187.7px by 15.2px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px.",
+      "selector": "h2 > a",
+      "evidence": {
+        "html": "<a href=\"https://samsunism.saglik.gov.tr\" title=\"SAMSUN İL SAĞLIK MÜDÜRLÜĞÜ\" target=\"_blank\">",
+        "measured": "188×15 px; Target has insufficient size (187.7px by 15.2px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "llm-E073-1",
+      "source": "llm",
+      "category": "norman",
+      "principle": "Görünürlük",
+      "rule": "Norman: Görünürlük",
+      "severity": "high",
+      "title": "Mobil Menü Düğmesinde Erişilebilir Ad Yok",
+      "explanation": "Mobil panel tetikleyici düğmesinde (E073) visible_text ve accessible_name boştur; ekran okuyucu kullananlar için kontrolün işlevi anlaşılamaz.",
+      "selector": "button.rd-mobilepanel_toggle",
+      "evidence": {
+        "evidenceId": "E073",
+        "html": "<button class=\"rd-mobilepanel_toggle\">",
+        "measured": "48×48 px; rol=button",
+        "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+        "highlightable": true
+      },
+      "fix": "Düğmeye açık bir aria-label=\"Menüyü Aç\" özniteliği veya görünür metin ekleyin.",
+      "seenInRuns": 2
+    },
+    {
+      "id": "llm-E006-2",
+      "source": "llm",
+      "category": "norman",
+      "principle": "Görünürlük",
+      "rule": "Norman: Görünürlük",
+      "severity": "medium",
+      "title": "Arama Bağlantısında Açıklayıcı İsim Eksik",
+      "explanation": "Arama butonunu temsil eden 'search-button' sınıfındaki bağlantının (E006) accessible_name ve visible_text alanları boştur.",
+      "selector": "li:nth-of-type(5) > a.search-button",
+      "evidence": {
+        "evidenceId": "E006",
+        "html": "<a class=\"search-button\" href=\"\">",
+        "measured": "30×32 px; rol=a",
+        "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+        "highlightable": true
+      },
+      "fix": "Bağlantı içine gizli metin veya aria-label=\"Arama\" özniteliği ekleyin.",
+      "seenInRuns": 2
+    },
+    {
+      "id": "llm-E005-3",
+      "source": "llm",
+      "category": "norman",
+      "principle": "Görünürlük",
+      "rule": "Norman: Görünürlük",
+      "severity": "medium",
+      "title": "Site Ağacı Bağlantısında İsim Bulunmuyor",
+      "explanation": "/siteagaci adresine yönlendiren bağlantının (E005) görünür veya erişilebilir bir adı bulunmamaktadır.",
+      "selector": "nav.navbar > li:nth-of-type(4) > a",
+      "evidence": {
+        "evidenceId": "E005",
+        "html": "<a href=\"/siteagaci\">",
+        "measured": "31×32 px; rol=a",
+        "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+        "highlightable": true
+      },
+      "fix": "Bağlantıya aria-label=\"Site Haritası\" özniteliği veya tanımlayıcı metin ekleyin.",
+      "seenInRuns": 2
+    }
+  ],
+  "privacy": {
+    "formValuesCollected": false,
+    "keystrokesCollected": false,
+    "screenshotSentToLlm": false,
+    "queryStringSentToLlm": false,
+    "apiKeyIncludedInReport": false,
+    "llmBlockedByRiskCheck": false,
+    "riskReasons": []
+  }
+}
