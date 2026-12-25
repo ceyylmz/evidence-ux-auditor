@@ -1,0 +1,2900 @@
+{
+  "schemaVersion": "1.2",
+  "generatedAt": "2026-12-25T11:18:26.574Z",
+  "page": {
+    "url": "https://www.hepsiburada.com/",
+    "title": "Türkiye'nin En Çok Tavsiye Edilen E-ticaret Markası Hepsiburada",
+    "lang": "tr"
+  },
+  "scoring": {
+    "formula": "deterministic_score × 0.60 + norman_score × 0.40",
+    "severityWeights": {
+      "critical": 30,
+      "high": 20,
+      "medium": 10,
+      "low": 5
+    },
+    "repeatRuleFormula": "min(50, severity_weight × (1 + min(2, log2(instance_count))))",
+    "deterministicFormula": "category_average × 0.60 + weakest_category × 0.40",
+    "deterministic": {
+      "score": 40,
+      "categories": [
+        {
+          "key": "visual",
+          "label": "Görsel / Kontrast",
+          "score": 50,
+          "source": "deterministic"
+        },
+        {
+          "key": "content",
+          "label": "Alternatif İçerik",
+          "score": 50,
+          "source": "deterministic"
+        },
+        {
+          "key": "forms",
+          "label": "Formlar",
+          "score": 100,
+          "source": "deterministic"
+        },
+        {
+          "key": "interaction",
+          "label": "Etkileşim",
+          "score": 10,
+          "source": "deterministic"
+        },
+        {
+          "key": "semantics",
+          "label": "Semantik Yapı",
+          "score": 90,
+          "source": "deterministic"
+        }
+      ]
+    },
+    "norman": {
+      "score": 86,
+      "principles": [
+        {
+          "principle": "Görünürlük",
+          "score": 85,
+          "rationale": "E002-E010 gibi bağlantılar ve E011, E014 gibi başlıklar sayfa yapısında net bir şekilde görünmektedir.",
+          "runScores": [
+            90,
+            85,
+            85
+          ],
+          "deviation": 5
+        },
+        {
+          "principle": "Geri Bildirim",
+          "score": null,
+          "rationale": "Etkileşim durumları ve dinamik durum mesajları gözlemlenememiştir; bu nedenle puan verilememiştir.",
+          "runScores": [
+            null,
+            null,
+            null
+          ],
+          "deviation": null
+        },
+        {
+          "principle": "Kısıtlar",
+          "score": 80,
+          "rationale": "Arama formu ve etkileşimli öğeler uygun şekilde sınırlandırılmıştır.",
+          "runScores": [
+            85,
+            75,
+            null
+          ],
+          "deviation": 10
+        },
+        {
+          "principle": "Eşleme",
+          "score": 90,
+          "rationale": "Kontroller ve bağlantılar beklendiği gibi konumlandırılmıştır, örneğin E041 sonraki ürün butonunun konumu mantıksaldır.",
+          "runScores": [
+            90,
+            80,
+            90
+          ],
+          "deviation": 10
+        },
+        {
+          "principle": "Tutarlılık",
+          "score": 90,
+          "rationale": "Ürün kartları ve bağlantı yapıları site genelinde standart bir desene sahiptir.",
+          "runScores": [
+            90,
+            85,
+            90
+          ],
+          "deviation": 5
+        },
+        {
+          "principle": "Sağlarlık / Affordance",
+          "score": 85,
+          "rationale": "E043 ve diğer butonlar tıklanabilir olduklarını açıkça belli etmektedir.",
+          "runScores": [
+            90,
+            80,
+            85
+          ],
+          "deviation": 10
+        }
+      ]
+    },
+    "total": 58
+  },
+  "deterministic": {
+    "engine": {
+      "name": "axe-core",
+      "version": "4.14.0"
+    },
+    "testedAt": "2026-12-25T11:18:20.178Z",
+    "page": {
+      "url": "https://www.hepsiburada.com/",
+      "title": "Türkiye'nin En Çok Tavsiye Edilen E-ticaret Markası Hepsiburada",
+      "lang": "tr"
+    },
+    "stats": {
+      "findings": 64,
+      "axePassRules": 33,
+      "axeIncompleteRules": 2,
+      "rejectedAxeNodesWithoutLiveSelector": 0,
+      "interactiveElementsTested": 479,
+      "axeViolationsOutsideScope": [
+        "aria-command-name",
+        "aria-hidden-focus"
+      ]
+    },
+    "findings": [
+      {
+        "id": "det-color-contrast-1",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 2.29 (foreground color: #484848, background color: #000000, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "div.sc-content__block:nth-of-type(4) > p:nth-of-type(2) > a:nth-of-type(1)",
+        "evidence": {
+          "html": "<a href=\"https://www.hepsiburada.com/iphone-18-pro-max-iphone-ios-telefonlar-xc-60005202-t6896\">",
+          "measured": "Element has insufficient color contrast of 2.29 (foreground color: #484848, background color: #000000, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-2",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 2.29 (foreground color: #484848, background color: #000000, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "div.sc-content__block:nth-of-type(4) > p:nth-of-type(2) > a:nth-of-type(2)",
+        "evidence": {
+          "html": "<a href=\"https://www.hepsiburada.com/iphone-18-pro-iphone-ios-telefonlar-xc-60005202-t6897\">",
+          "measured": "Element has insufficient color contrast of 2.29 (foreground color: #484848, background color: #000000, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-3",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 3.03 (foreground color: #ff6000, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "a.sf-PremiumInfoLogo-dt39jGkPLmlQl3uG6Wag",
+        "evidence": {
+          "html": "<a href=\"https://hepsiburada.com/premium\" class=\"sf-PremiumInfoLogo-dt39jGkPLmlQl3uG6Wag\">",
+          "measured": "Element has insufficient color contrast of 3.03 (foreground color: #ff6000, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-4",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 3.03 (foreground color: #ff6000, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "div.ShippingLocationSelectorButton > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "evidence": {
+          "html": "<div class=\"shipping-src-universal-partials-ShippingLocation-components-locationSelector-button-ShippingLocation\">",
+          "measured": "Element has insufficient color contrast of 3.03 (foreground color: #ff6000, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-5",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.23 (foreground color: #7b7b7b, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "div:nth-of-type(1) > a.Kj51d95eBRu_tIBbiMfB.hbus > div.nPcF1nRCfaLcdOX37GJw:nth-of-type(2) > div.UstVnF5WgcBN_ZK8dyvo:nth-of-type(1) > div.ZOwIUwZnzszfw89HnIaF.VW38k6sEmIzWuo4VygSv:nth-of-type(2)",
+        "evidence": {
+          "html": "<div class=\"ZOwIUwZnzszfw89HnIaF VW38k6sEmIzWuo4VygSv\">",
+          "measured": "Element has insufficient color contrast of 4.23 (foreground color: #7b7b7b, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-6",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceLabel__GjxGJ:nth-of-type(1)",
+        "evidence": {
+          "html": "<div class=\"price-module_priceLabel__GjxGJ\" aria-hidden=\"true\">",
+          "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-7",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_originalPriceArea__s-o4Z:nth-of-type(1) > span.price-module_originalPrice__43Wnd:nth-of-type(1)",
+        "evidence": {
+          "html": "<span class=\"price-module_originalPrice__43Wnd\">",
+          "measured": "Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-8",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2)",
+        "evidence": {
+          "html": "<div class=\"price-module_finalPrice__LtjvY price-module_hasDiscount__hLqfW\">",
+          "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-9",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2) > span.price-module_finalPriceFraction__oALDy",
+        "evidence": {
+          "html": "<span class=\"price-module_finalPriceFraction__oALDy\">",
+          "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-10",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.04 (foreground color: #009319, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.productCard-module_productInfoRoot__mhVWq:nth-of-type(1) > div.campaign-module_campaignRoot__60eei:nth-of-type(3) > span.campaign-module_campaignText__IaL-B:nth-of-type(2)",
+        "evidence": {
+          "html": "<span class=\"campaign-module_campaignText__IaL-B\" aria-hidden=\"true\">",
+          "measured": "Element has insufficient color contrast of 4.04 (foreground color: #009319, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-11",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceLabel__GjxGJ:nth-of-type(1)",
+        "evidence": {
+          "html": "<div class=\"price-module_priceLabel__GjxGJ\" aria-hidden=\"true\">",
+          "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-12",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_originalPriceArea__s-o4Z:nth-of-type(1) > span.price-module_originalPrice__43Wnd:nth-of-type(1)",
+        "evidence": {
+          "html": "<span class=\"price-module_originalPrice__43Wnd\">",
+          "measured": "Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-13",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2)",
+        "evidence": {
+          "html": "<div class=\"price-module_finalPrice__LtjvY price-module_hasDiscount__hLqfW\">",
+          "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-14",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2) > span.price-module_finalPriceFraction__oALDy",
+        "evidence": {
+          "html": "<span class=\"price-module_finalPriceFraction__oALDy\">",
+          "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-15",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.04 (foreground color: #009319, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.productCard-module_productInfoRoot__mhVWq:nth-of-type(1) > div.campaign-module_campaignRoot__60eei:nth-of-type(3) > span.campaign-module_campaignText__IaL-B:nth-of-type(2)",
+        "evidence": {
+          "html": "<span class=\"campaign-module_campaignText__IaL-B\" aria-hidden=\"true\">",
+          "measured": "Element has insufficient color contrast of 4.04 (foreground color: #009319, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-16",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_hasSpinner__kGpI1:nth-of-type(2) > div.price-module_priceInfo__UTCQv > div.price-module_originalPriceArea__s-o4Z:nth-of-type(1) > span.price-module_originalPrice__43Wnd:nth-of-type(1)",
+        "evidence": {
+          "html": "<span class=\"price-module_originalPrice__43Wnd\">",
+          "measured": "Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-17",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 4.04 (foreground color: #ffffff, background color: #009319, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_hasSpinner__kGpI1:nth-of-type(2) > div.price-module_priceInfo__UTCQv > div.price-module_originalPriceArea__s-o4Z:nth-of-type(1) > span.price-module_discountRate__Uh-XD:nth-of-type(2)",
+        "evidence": {
+          "html": "<span class=\"price-module_discountRate__Uh-XD\">",
+          "measured": "Element has insufficient color contrast of 4.04 (foreground color: #ffffff, background color: #009319, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-18",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 3.71 (foreground color: #009319, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_hasSpinner__kGpI1:nth-of-type(2) > div.price-module_priceInfo__UTCQv > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2)",
+        "evidence": {
+          "html": "<div class=\"price-module_finalPrice__LtjvY price-module_hasDiscount__hLqfW\">",
+          "measured": "Element has insufficient color contrast of 3.71 (foreground color: #009319, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-19",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 3.71 (foreground color: #009319, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_hasSpinner__kGpI1:nth-of-type(2) > div.price-module_priceInfo__UTCQv > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2) > span.price-module_finalPriceFraction__oALDy",
+        "evidence": {
+          "html": "<span class=\"price-module_finalPriceFraction__oALDy\">",
+          "measured": "Element has insufficient color contrast of 3.71 (foreground color: #009319, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-20",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "div.footer__column:nth-of-type(1) > h4.footer__title.footer__title--orange",
+        "evidence": {
+          "html": "<h4 class=\"footer__title footer__title--orange\">",
+          "measured": "Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-21",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "div.footer__column:nth-of-type(2) > h4.footer__title.footer__title--orange",
+        "evidence": {
+          "html": "<h4 class=\"footer__title footer__title--orange\">",
+          "measured": "Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-22",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "div.footer__column:nth-of-type(3) > h4.footer__title.footer__title--orange",
+        "evidence": {
+          "html": "<h4 class=\"footer__title footer__title--orange\">",
+          "measured": "Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-23",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "div.footer__column:nth-of-type(4) > h4.footer__title.footer__title--orange",
+        "evidence": {
+          "html": "<h4 class=\"footer__title footer__title--orange\">",
+          "measured": "Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-heading-order-1",
+        "source": "deterministic",
+        "category": "semantics",
+        "ruleId": "heading-order",
+        "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+        "severity": "medium",
+        "title": "Heading levels should only increase by one",
+        "explanation": "Fix any of the following: Heading order invalid",
+        "selector": "h6.ABR8dF87hH0UZ4d_MzqA",
+        "evidence": {
+          "html": "<h6 class=\"ABR8dF87hH0UZ4d_MzqA\">",
+          "measured": "Heading order invalid",
+          "expected": "Heading levels should only increase by one",
+          "highlightable": true
+        },
+        "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-1",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "a.footer__top-item:nth-of-type(1) > img.footer__top-item-icon",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/storefront/storefront/www/assets/images/yarin-kapinda-icon.svg\" class=\"footer__top-item-icon\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-2",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "a.footer__top-item:nth-of-type(2) > img.footer__top-item-icon",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/storefront/storefront/www/assets/images/guvenli-siparis-icon.svg\" class=\"footer__top-item-icon\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-3",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "a.footer__top-item:nth-of-type(3) > img.footer__top-item-icon",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/storefront/storefront/www/assets/images/mobil-cebinizde-icon.svg\" class=\"footer__top-item-icon\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-4",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "a.footer__top-item:nth-of-type(4) > img.footer__top-item-icon",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/storefront/storefront/www/assets/images/kapida-iade-icon.svg\" class=\"footer__top-item-icon\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-5",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "li.footer__list-item:nth-of-type(1) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/instagram.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-6",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "li.footer__list-item:nth-of-type(2) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/youtube.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-7",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "li.footer__list-item:nth-of-type(3) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/tiktok.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-8",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "li.footer__list-item:nth-of-type(4) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/facebook.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-9",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "li.footer__list-item:nth-of-type(5) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/x.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-10",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "li.footer__list-item:nth-of-type(6) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/linkedin.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-11",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "li.footer__list-item:nth-of-type(7) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/pinterest.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-12",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "a.footer__box.footer__box--app:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/app-store.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-13",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "a.footer__box.footer__box--app:nth-of-type(2) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/google-play.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-14",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "a.footer__box.footer__box--app:nth-of-type(3) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/huawei-app-gallery.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-15",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__bank-cards > img:nth-of-type(1)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/bonus-card.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-16",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__bank-cards > img:nth-of-type(2)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/maximum.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-17",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__bank-cards > img:nth-of-type(3)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/world.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-18",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__bank-cards > img:nth-of-type(4)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/ziraat.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-19",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__bank-cards > img:nth-of-type(5)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/card-finans.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-20",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__bank-cards > img:nth-of-type(6)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/axess.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-21",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__bank-cards > img:nth-of-type(7)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/kuveyt-turk.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-22",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__bank-cards > img:nth-of-type(8)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/hsbc.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-23",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "img:nth-of-type(9)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/union-pay.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-24",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "img:nth-of-type(10)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/paraf.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-25",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "img:nth-of-type(11)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/visa.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-26",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "img:nth-of-type(12)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/master-card.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-27",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "img:nth-of-type(13)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/american-express.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-28",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "img:nth-of-type(14)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/troy.svg\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-29",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__icons > img:nth-of-type(1)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/guvenli-alisveris-icon.webp\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-30",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__icons > img:nth-of-type(2)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/pci-icon.webp\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-31",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__icons > img:nth-of-type(3)",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/iso-icon.webp\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-32",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__icons > a:nth-of-type(1) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/guven-damgasi-icon.webp\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-33",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__icons > a:nth-of-type(2) > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/etbis-icon.webp\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-image-alt-34",
+        "source": "deterministic",
+        "category": "content",
+        "ruleId": "image-alt",
+        "rule": "WCAG 1.1.1",
+        "severity": "critical",
+        "title": "Images must have alternative text",
+        "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+        "selector": "div.footer__copyright-icons > a > img",
+        "evidence": {
+          "html": "<img src=\"https://images.hepsiburada.net/assets/footer/kaspi-logo.png\">",
+          "measured": "Element does not have an alt attribute",
+          "expected": "Images must have alternative text",
+          "highlightable": true
+        },
+        "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-1",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.footer__icons > a:nth-of-type(1)",
+        "evidence": {
+          "html": "<a href=\"https://www.guvendamgasi.org.tr/firmadetay.php\" target=\"_blank\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-2",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.footer__icons > a:nth-of-type(2)",
+        "evidence": {
+          "html": "<a href=\"https://etbis.eticaret.gov.tr/sitedogrulama/8196FDEF645148A88D019AF721915768\" target=\"_blank\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-1",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (294.3px by 14.4px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.6px instead of at least 24px.",
+        "selector": "ol > li:nth-of-type(3) > a",
+        "evidence": {
+          "html": "<a href=\"\">",
+          "measured": "294×14 px; Target has insufficient size (294.3px by 14.4px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-2",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (211.4px by 14.4px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.4px instead of at least 24px.",
+        "selector": "ol > li:nth-of-type(4) > a",
+        "evidence": {
+          "html": "<a href=\"\">",
+          "measured": "211×14 px; Target has insufficient size (211.4px by 14.4px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-3",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (265.3px by 14.4px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 0.6px instead of at least 24px.",
+        "selector": "ol > li:nth-of-type(5) > a",
+        "evidence": {
+          "html": "<a href=\"\">",
+          "measured": "265×14 px; Target has insufficient size (265.3px by 14.4px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-4",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (35.9px by 13.6px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 21.6px instead of at least 24px.",
+        "selector": "div.footer__container > div.footer__row:nth-of-type(1) > div.footer__column:nth-of-type(1) > ul.footer__list > li.footer__list-item:nth-of-type(5) > a",
+        "evidence": {
+          "html": "<a href=\"https://kurumsal.hepsiburada.com/tr/hakkimizda/kariyer\">",
+          "measured": "36×14 px; Target has insufficient size (35.9px by 13.6px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      }
+    ]
+  },
+  "llm": {
+    "provider": "google-gemini",
+    "model": "gemini-3.5-flash-lite",
+    "testedAt": "2026-12-25T11:18:26.573Z",
+    "score": 86,
+    "principles": [
+      {
+        "principle": "Görünürlük",
+        "score": 85,
+        "rationale": "E002-E010 gibi bağlantılar ve E011, E014 gibi başlıklar sayfa yapısında net bir şekilde görünmektedir.",
+        "runScores": [
+          90,
+          85,
+          85
+        ],
+        "deviation": 5
+      },
+      {
+        "principle": "Geri Bildirim",
+        "score": null,
+        "rationale": "Etkileşim durumları ve dinamik durum mesajları gözlemlenememiştir; bu nedenle puan verilememiştir.",
+        "runScores": [
+          null,
+          null,
+          null
+        ],
+        "deviation": null
+      },
+      {
+        "principle": "Kısıtlar",
+        "score": 80,
+        "rationale": "Arama formu ve etkileşimli öğeler uygun şekilde sınırlandırılmıştır.",
+        "runScores": [
+          85,
+          75,
+          null
+        ],
+        "deviation": 10
+      },
+      {
+        "principle": "Eşleme",
+        "score": 90,
+        "rationale": "Kontroller ve bağlantılar beklendiği gibi konumlandırılmıştır, örneğin E041 sonraki ürün butonunun konumu mantıksaldır.",
+        "runScores": [
+          90,
+          80,
+          90
+        ],
+        "deviation": 10
+      },
+      {
+        "principle": "Tutarlılık",
+        "score": 90,
+        "rationale": "Ürün kartları ve bağlantı yapıları site genelinde standart bir desene sahiptir.",
+        "runScores": [
+          90,
+          85,
+          90
+        ],
+        "deviation": 5
+      },
+      {
+        "principle": "Sağlarlık / Affordance",
+        "score": 85,
+        "rationale": "E043 ve diğer butonlar tıklanabilir olduklarını açıkça belli etmektedir.",
+        "runScores": [
+          90,
+          80,
+          85
+        ],
+        "deviation": 10
+      }
+    ],
+    "findings": [],
+    "consistency": {
+      "method": "Aynı kanıt paketi, ilke başına medyan",
+      "requestedRuns": 3,
+      "completedRuns": 3,
+      "errors": [],
+      "runScores": [
+        89,
+        81,
+        88
+      ],
+      "scoreDeviation": 8,
+      "maxPrincipleDeviation": 10,
+      "limit": 10,
+      "exceedsLimit": false,
+      "unstableFindingCount": 1
+    },
+    "hallucinationControl": {
+      "scope": "Tüm tekrarların toplamı; yalnızca öğenin varlığı denetlenir, yorumun doğruluğu elle kontrol edilmelidir.",
+      "rawFindingCount": 1,
+      "rejectedFindingCount": 0,
+      "displayedFindingCount": 0,
+      "rejectedRate": 0
+    },
+    "runs": [
+      {
+        "provider": "google-gemini",
+        "model": "gemini-3.5-flash-lite",
+        "testedAt": "2026-12-25T11:18:22.583Z",
+        "score": 89,
+        "principles": [
+          {
+            "principle": "Görünürlük",
+            "score": 90,
+            "rationale": "E002-E010 gibi bağlantılar ve E044 gibi ürün başlıkları net bir şekilde görünür durumdadır."
+          },
+          {
+            "principle": "Geri Bildirim",
+            "score": null,
+            "rationale": "Etkileşim durumları ve dinamik durum mesajları gözlemlenememiştir; bu nedenle puan verilememiştir."
+          },
+          {
+            "principle": "Kısıtlar",
+            "score": 85,
+            "rationale": "Arama formu ve etkileşimli öğeler uygun şekilde sınırlandırılmıştır."
+          },
+          {
+            "principle": "Eşleme",
+            "score": 90,
+            "rationale": "Kontroller ve bağlantılar beklendiği gibi konumlandırılmıştır, örneğin E041 sonraki ürün butonunun konumu mantıksaldır."
+          },
+          {
+            "principle": "Tutarlılık",
+            "score": 90,
+            "rationale": "Ürün kartları ve bağlantı yapıları site genelinde standart bir desene sahiptir."
+          },
+          {
+            "principle": "Sağlarlık / Affordance",
+            "score": 90,
+            "rationale": "E043 ve E045 gibi butonlar ve tıklanabilir alanlar, imleç ve görsel ipuçları sayesinde tıklanabilir olduklarını açıkça belirtmektedir."
+          }
+        ],
+        "findings": [
+          {
+            "id": "llm-E030-1",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "low",
+            "title": "Görsel Kaydırıcı Boyut Bilgisi",
+            "explanation": "Ürün görselleri kaydırıcısının geometri bilgisi 0 olarak görünmektedir.",
+            "selector": "div.SCtn14zyFHnaevWPOJjz:nth-of-type(1)",
+            "evidence": {
+              "evidenceId": "E030",
+              "html": "<div class=\"SCtn14zyFHnaevWPOJjz\" role=\"region\" aria-label=\"Ürün görselleri kaydırıcı\" aria-live=\"off\">",
+              "measured": "0×0 px; rol=region",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Kaydırıcı kapsayıcısının boyutlandırma ve görünürlük stillerini kontrol edin."
+          }
+        ],
+        "usage": {
+          "promptTokenCount": 20280,
+          "candidatesTokenCount": 498,
+          "totalTokenCount": 20778,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 20280
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "hallucinationControl": {
+          "rawFindingCount": 1,
+          "rejectedFindingCount": 0,
+          "displayedFindingCount": 1,
+          "rejectedRate": 0
+        }
+      },
+      {
+        "provider": "google-gemini",
+        "model": "gemini-3.5-flash-lite",
+        "testedAt": "2026-12-25T11:18:24.732Z",
+        "score": 81,
+        "principles": [
+          {
+            "principle": "Görünürlük",
+            "score": 85,
+            "rationale": "E002-E010 gibi bağlantılar ve E011, E014 gibi başlıklar sayfa yapısında net bir şekilde görünmektedir."
+          },
+          {
+            "principle": "Geri Bildirim",
+            "score": null,
+            "rationale": "Statik tek anlık görüntü gözlemlendiğinden, tıklama veya etkileşim durumlarına dair durum mesajı, aria-live veya ilerleme göstergesi gibi kanıtlar bulunmamaktadır."
+          },
+          {
+            "principle": "Kısıtlar",
+            "score": 75,
+            "rationale": "Sayfa sinyallerinde kısıtlı alanlar bildirilmemiş olup, form kısıtlarına dair yeterli kanıt yoktur."
+          },
+          {
+            "principle": "Eşleme",
+            "score": 80,
+            "rationale": "Bağlantı metinleri ve başlıklar (E002, E011) kullanıcıların beklentileriyle tutarlı bir eşleme sunmaktadır."
+          },
+          {
+            "principle": "Tutarlılık",
+            "score": 85,
+            "rationale": "Ürün kartları ve bağlantı bileşenleri benzer yapılarda ve tutarlı etiketlemelerle (E044, E047) sunulmuştur."
+          },
+          {
+            "principle": "Sağlarlık / Affordance",
+            "score": 80,
+            "rationale": "E002 ve E043 gibi öğeler imleç (cursor: pointer) ve erişilebilir adlar sayesinde tıklanabilir veya etkileşime girilebilir olduklarını açıkça belirtmektedir."
+          }
+        ],
+        "findings": [],
+        "usage": {
+          "promptTokenCount": 20280,
+          "candidatesTokenCount": 445,
+          "totalTokenCount": 20725,
+          "cachedContentTokenCount": 18282,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 20280
+            }
+          ],
+          "cacheTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 18282
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "hallucinationControl": {
+          "rawFindingCount": 0,
+          "rejectedFindingCount": 0,
+          "displayedFindingCount": 0,
+          "rejectedRate": 0
+        }
+      },
+      {
+        "provider": "google-gemini",
+        "model": "gemini-3.5-flash-lite",
+        "testedAt": "2026-12-25T11:18:26.573Z",
+        "score": 88,
+        "principles": [
+          {
+            "principle": "Görünürlük",
+            "score": 85,
+            "rationale": "E002-E010 gibi bağlantılar ve başlıklar kullanıcının kategorileri ve ürünleri görmesini sağlıyor."
+          },
+          {
+            "principle": "Geri Bildirim",
+            "score": null,
+            "rationale": "Statik bir anlık görüntü olduğu ve etkileşim durumları gözlemlenemediği için puan verilememiştir."
+          },
+          {
+            "principle": "Kısıtlar",
+            "score": null,
+            "rationale": "Kanıt paketinde kısıtlı alanlar ve form girdilerine dair yeterli kanıt bulunmamaktadır."
+          },
+          {
+            "principle": "Eşleme",
+            "score": 90,
+            "rationale": "Ürün kartları ve bağlantılar mantıklı bir düzende sunulmuştur."
+          },
+          {
+            "principle": "Tutarlılık",
+            "score": 90,
+            "rationale": "Arayüz genelinde benzer bileşenler tutarlı bir tasarım diline sahiptir."
+          },
+          {
+            "principle": "Sağlarlık / Affordance",
+            "score": 85,
+            "rationale": "E043 ve diğer butonlar tıklanabilir olduklarını açıkça belli etmektedir."
+          }
+        ],
+        "findings": [],
+        "usage": {
+          "promptTokenCount": 20280,
+          "candidatesTokenCount": 351,
+          "totalTokenCount": 20631,
+          "cachedContentTokenCount": 18282,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 20280
+            }
+          ],
+          "cacheTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 18282
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "hallucinationControl": {
+          "rawFindingCount": 0,
+          "rejectedFindingCount": 0,
+          "displayedFindingCount": 0,
+          "rejectedRate": 0
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "det-color-contrast-1",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 2.29 (foreground color: #484848, background color: #000000, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "div.sc-content__block:nth-of-type(4) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "evidence": {
+        "html": "<a href=\"https://www.hepsiburada.com/iphone-18-pro-max-iphone-ios-telefonlar-xc-60005202-t6896\">",
+        "measured": "Element has insufficient color contrast of 2.29 (foreground color: #484848, background color: #000000, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-2",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 2.29 (foreground color: #484848, background color: #000000, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "div.sc-content__block:nth-of-type(4) > p:nth-of-type(2) > a:nth-of-type(2)",
+      "evidence": {
+        "html": "<a href=\"https://www.hepsiburada.com/iphone-18-pro-iphone-ios-telefonlar-xc-60005202-t6897\">",
+        "measured": "Element has insufficient color contrast of 2.29 (foreground color: #484848, background color: #000000, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-3",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 3.03 (foreground color: #ff6000, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "a.sf-PremiumInfoLogo-dt39jGkPLmlQl3uG6Wag",
+      "evidence": {
+        "html": "<a href=\"https://hepsiburada.com/premium\" class=\"sf-PremiumInfoLogo-dt39jGkPLmlQl3uG6Wag\">",
+        "measured": "Element has insufficient color contrast of 3.03 (foreground color: #ff6000, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-4",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 3.03 (foreground color: #ff6000, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "div.ShippingLocationSelectorButton > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+      "evidence": {
+        "html": "<div class=\"shipping-src-universal-partials-ShippingLocation-components-locationSelector-button-ShippingLocation\">",
+        "measured": "Element has insufficient color contrast of 3.03 (foreground color: #ff6000, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-5",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.23 (foreground color: #7b7b7b, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "div:nth-of-type(1) > a.Kj51d95eBRu_tIBbiMfB.hbus > div.nPcF1nRCfaLcdOX37GJw:nth-of-type(2) > div.UstVnF5WgcBN_ZK8dyvo:nth-of-type(1) > div.ZOwIUwZnzszfw89HnIaF.VW38k6sEmIzWuo4VygSv:nth-of-type(2)",
+      "evidence": {
+        "html": "<div class=\"ZOwIUwZnzszfw89HnIaF VW38k6sEmIzWuo4VygSv\">",
+        "measured": "Element has insufficient color contrast of 4.23 (foreground color: #7b7b7b, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-6",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceLabel__GjxGJ:nth-of-type(1)",
+      "evidence": {
+        "html": "<div class=\"price-module_priceLabel__GjxGJ\" aria-hidden=\"true\">",
+        "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-7",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_originalPriceArea__s-o4Z:nth-of-type(1) > span.price-module_originalPrice__43Wnd:nth-of-type(1)",
+      "evidence": {
+        "html": "<span class=\"price-module_originalPrice__43Wnd\">",
+        "measured": "Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-8",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2)",
+      "evidence": {
+        "html": "<div class=\"price-module_finalPrice__LtjvY price-module_hasDiscount__hLqfW\">",
+        "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-9",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2) > span.price-module_finalPriceFraction__oALDy",
+      "evidence": {
+        "html": "<span class=\"price-module_finalPriceFraction__oALDy\">",
+        "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-10",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.04 (foreground color: #009319, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(2) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.productCard-module_productInfoRoot__mhVWq:nth-of-type(1) > div.campaign-module_campaignRoot__60eei:nth-of-type(3) > span.campaign-module_campaignText__IaL-B:nth-of-type(2)",
+      "evidence": {
+        "html": "<span class=\"campaign-module_campaignText__IaL-B\" aria-hidden=\"true\">",
+        "measured": "Element has insufficient color contrast of 4.04 (foreground color: #009319, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-11",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceLabel__GjxGJ:nth-of-type(1)",
+      "evidence": {
+        "html": "<div class=\"price-module_priceLabel__GjxGJ\" aria-hidden=\"true\">",
+        "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-12",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_originalPriceArea__s-o4Z:nth-of-type(1) > span.price-module_originalPrice__43Wnd:nth-of-type(1)",
+      "evidence": {
+        "html": "<span class=\"price-module_originalPrice__43Wnd\">",
+        "measured": "Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-13",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2)",
+      "evidence": {
+        "html": "<div class=\"price-module_finalPrice__LtjvY price-module_hasDiscount__hLqfW\">",
+        "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-14",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(1) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_isBasketCampaign__q1jch:nth-of-type(2) > div.price-module_priceInfo__UTCQv:nth-of-type(2) > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2) > span.price-module_finalPriceFraction__oALDy",
+      "evidence": {
+        "html": "<span class=\"price-module_finalPriceFraction__oALDy\">",
+        "measured": "Element has insufficient color contrast of 4.15 (foreground color: #008a09, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-15",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.04 (foreground color: #009319, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "section:nth-of-type(32) > div.o00bbh7lKYWTGoRxMF9A.DuHSPoh1plz30Jrfu2We > div.amguAPgaEML9ifWEaRB3:nth-of-type(2) > div.qYMgrDY_H1477kqFiDOb > article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.productCard-module_productInfoRoot__mhVWq:nth-of-type(1) > div.campaign-module_campaignRoot__60eei:nth-of-type(3) > span.campaign-module_campaignText__IaL-B:nth-of-type(2)",
+      "evidence": {
+        "html": "<span class=\"campaign-module_campaignText__IaL-B\" aria-hidden=\"true\">",
+        "measured": "Element has insufficient color contrast of 4.04 (foreground color: #009319, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-16",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_hasSpinner__kGpI1:nth-of-type(2) > div.price-module_priceInfo__UTCQv > div.price-module_originalPriceArea__s-o4Z:nth-of-type(1) > span.price-module_originalPrice__43Wnd:nth-of-type(1)",
+      "evidence": {
+        "html": "<span class=\"price-module_originalPrice__43Wnd\">",
+        "measured": "Element has insufficient color contrast of 4.22 (foreground color: #757575, background color: #f5f5f5, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-17",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 4.04 (foreground color: #ffffff, background color: #009319, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_hasSpinner__kGpI1:nth-of-type(2) > div.price-module_priceInfo__UTCQv > div.price-module_originalPriceArea__s-o4Z:nth-of-type(1) > span.price-module_discountRate__Uh-XD:nth-of-type(2)",
+      "evidence": {
+        "html": "<span class=\"price-module_discountRate__Uh-XD\">",
+        "measured": "Element has insufficient color contrast of 4.04 (foreground color: #ffffff, background color: #009319, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-18",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 3.71 (foreground color: #009319, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_hasSpinner__kGpI1:nth-of-type(2) > div.price-module_priceInfo__UTCQv > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2)",
+      "evidence": {
+        "html": "<div class=\"price-module_finalPrice__LtjvY price-module_hasDiscount__hLqfW\">",
+        "measured": "Element has insufficient color contrast of 3.71 (foreground color: #009319, background color: #f5f5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-19",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 3.71 (foreground color: #009319, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "article.productCard-module_article__HJ97o:nth-of-type(2) > div.productCard-module_productCardRoot__Yf7qs > div.price-module_priceAreaRoot__MG440.price-module_hasSpinner__kGpI1:nth-of-type(2) > div.price-module_priceInfo__UTCQv > div.price-module_finalPrice__LtjvY.price-module_hasDiscount__hLqfW:nth-of-type(2) > span.price-module_finalPriceFraction__oALDy",
+      "evidence": {
+        "html": "<span class=\"price-module_finalPriceFraction__oALDy\">",
+        "measured": "Element has insufficient color contrast of 3.71 (foreground color: #009319, background color: #f5f5f5, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-20",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "div.footer__column:nth-of-type(1) > h4.footer__title.footer__title--orange",
+      "evidence": {
+        "html": "<h4 class=\"footer__title footer__title--orange\">",
+        "measured": "Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-21",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "div.footer__column:nth-of-type(2) > h4.footer__title.footer__title--orange",
+      "evidence": {
+        "html": "<h4 class=\"footer__title footer__title--orange\">",
+        "measured": "Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-22",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "div.footer__column:nth-of-type(3) > h4.footer__title.footer__title--orange",
+      "evidence": {
+        "html": "<h4 class=\"footer__title footer__title--orange\">",
+        "measured": "Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-23",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "div.footer__column:nth-of-type(4) > h4.footer__title.footer__title--orange",
+      "evidence": {
+        "html": "<h4 class=\"footer__title footer__title--orange\">",
+        "measured": "Element has insufficient color contrast of 2.76 (foreground color: #ff6000, background color: #fff2ea, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-heading-order-1",
+      "source": "deterministic",
+      "category": "semantics",
+      "ruleId": "heading-order",
+      "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+      "severity": "medium",
+      "title": "Heading levels should only increase by one",
+      "explanation": "Fix any of the following: Heading order invalid",
+      "selector": "h6.ABR8dF87hH0UZ4d_MzqA",
+      "evidence": {
+        "html": "<h6 class=\"ABR8dF87hH0UZ4d_MzqA\">",
+        "measured": "Heading order invalid",
+        "expected": "Heading levels should only increase by one",
+        "highlightable": true
+      },
+      "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-1",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "a.footer__top-item:nth-of-type(1) > img.footer__top-item-icon",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/storefront/storefront/www/assets/images/yarin-kapinda-icon.svg\" class=\"footer__top-item-icon\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-2",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "a.footer__top-item:nth-of-type(2) > img.footer__top-item-icon",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/storefront/storefront/www/assets/images/guvenli-siparis-icon.svg\" class=\"footer__top-item-icon\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-3",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "a.footer__top-item:nth-of-type(3) > img.footer__top-item-icon",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/storefront/storefront/www/assets/images/mobil-cebinizde-icon.svg\" class=\"footer__top-item-icon\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-4",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "a.footer__top-item:nth-of-type(4) > img.footer__top-item-icon",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/storefront/storefront/www/assets/images/kapida-iade-icon.svg\" class=\"footer__top-item-icon\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-5",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "li.footer__list-item:nth-of-type(1) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/instagram.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-6",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "li.footer__list-item:nth-of-type(2) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/youtube.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-7",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "li.footer__list-item:nth-of-type(3) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/tiktok.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-8",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "li.footer__list-item:nth-of-type(4) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/facebook.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-9",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "li.footer__list-item:nth-of-type(5) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/x.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-10",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "li.footer__list-item:nth-of-type(6) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/linkedin.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-11",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "li.footer__list-item:nth-of-type(7) > a.footer__link--social > span.footer__social-icon:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/pinterest.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-12",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "a.footer__box.footer__box--app:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/app-store.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-13",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "a.footer__box.footer__box--app:nth-of-type(2) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/google-play.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-14",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "a.footer__box.footer__box--app:nth-of-type(3) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/huawei-app-gallery.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-15",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__bank-cards > img:nth-of-type(1)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/bonus-card.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-16",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__bank-cards > img:nth-of-type(2)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/maximum.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-17",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__bank-cards > img:nth-of-type(3)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/world.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-18",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__bank-cards > img:nth-of-type(4)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/ziraat.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-19",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__bank-cards > img:nth-of-type(5)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/card-finans.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-20",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__bank-cards > img:nth-of-type(6)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/axess.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-21",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__bank-cards > img:nth-of-type(7)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/kuveyt-turk.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-22",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__bank-cards > img:nth-of-type(8)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/hsbc.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-23",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "img:nth-of-type(9)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/union-pay.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-24",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "img:nth-of-type(10)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/paraf.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-25",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "img:nth-of-type(11)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/visa.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-26",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "img:nth-of-type(12)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/master-card.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-27",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "img:nth-of-type(13)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/american-express.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-28",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "img:nth-of-type(14)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/troy.svg\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-29",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__icons > img:nth-of-type(1)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/guvenli-alisveris-icon.webp\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-30",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__icons > img:nth-of-type(2)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/pci-icon.webp\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-31",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__icons > img:nth-of-type(3)",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/iso-icon.webp\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-32",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__icons > a:nth-of-type(1) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/guven-damgasi-icon.webp\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-33",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__icons > a:nth-of-type(2) > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/etbis-icon.webp\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-image-alt-34",
+      "source": "deterministic",
+      "category": "content",
+      "ruleId": "image-alt",
+      "rule": "WCAG 1.1.1",
+      "severity": "critical",
+      "title": "Images must have alternative text",
+      "explanation": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+      "selector": "div.footer__copyright-icons > a > img",
+      "evidence": {
+        "html": "<img src=\"https://images.hepsiburada.net/assets/footer/kaspi-logo.png\">",
+        "measured": "Element does not have an alt attribute",
+        "expected": "Images must have alternative text",
+        "highlightable": true
+      },
+      "fix": "Bilgi taşıyan görsele kısa ve bağlama uygun alt metin ekleyin; dekoratifse alt=\"\" kullanın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-1",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.footer__icons > a:nth-of-type(1)",
+      "evidence": {
+        "html": "<a href=\"https://www.guvendamgasi.org.tr/firmadetay.php\" target=\"_blank\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-2",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.footer__icons > a:nth-of-type(2)",
+      "evidence": {
+        "html": "<a href=\"https://etbis.eticaret.gov.tr/sitedogrulama/8196FDEF645148A88D019AF721915768\" target=\"_blank\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-1",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (294.3px by 14.4px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.6px instead of at least 24px.",
+      "selector": "ol > li:nth-of-type(3) > a",
+      "evidence": {
+        "html": "<a href=\"\">",
+        "measured": "294×14 px; Target has insufficient size (294.3px by 14.4px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-2",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (211.4px by 14.4px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.4px instead of at least 24px.",
+      "selector": "ol > li:nth-of-type(4) > a",
+      "evidence": {
+        "html": "<a href=\"\">",
+        "measured": "211×14 px; Target has insufficient size (211.4px by 14.4px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-3",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (265.3px by 14.4px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 0.6px instead of at least 24px.",
+      "selector": "ol > li:nth-of-type(5) > a",
+      "evidence": {
+        "html": "<a href=\"\">",
+        "measured": "265×14 px; Target has insufficient size (265.3px by 14.4px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-4",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (35.9px by 13.6px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 21.6px instead of at least 24px.",
+      "selector": "div.footer__container > div.footer__row:nth-of-type(1) > div.footer__column:nth-of-type(1) > ul.footer__list > li.footer__list-item:nth-of-type(5) > a",
+      "evidence": {
+        "html": "<a href=\"https://kurumsal.hepsiburada.com/tr/hakkimizda/kariyer\">",
+        "measured": "36×14 px; Target has insufficient size (35.9px by 13.6px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    }
+  ],
+  "privacy": {
+    "formValuesCollected": false,
+    "keystrokesCollected": false,
+    "screenshotSentToLlm": false,
+    "queryStringSentToLlm": false,
+    "apiKeyIncludedInReport": false,
+    "llmBlockedByRiskCheck": false,
+    "riskReasons": []
+  }
+}

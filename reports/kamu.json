@@ -1,0 +1,1958 @@
+{
+  "schemaVersion": "1.2",
+  "generatedAt": "2026-12-25T11:19:27.350Z",
+  "page": {
+    "url": "https://samsun.bel.tr/",
+    "title": "Samsun Büyükşehir Belediyesi",
+    "lang": "tr"
+  },
+  "scoring": {
+    "formula": "deterministic_score × 0.60 + norman_score × 0.40",
+    "severityWeights": {
+      "critical": 30,
+      "high": 20,
+      "medium": 10,
+      "low": 5
+    },
+    "repeatRuleFormula": "min(50, severity_weight × (1 + min(2, log2(instance_count))))",
+    "deterministicFormula": "category_average × 0.60 + weakest_category × 0.40",
+    "deterministic": {
+      "score": 39,
+      "categories": [
+        {
+          "key": "visual",
+          "label": "Görsel / Kontrast",
+          "score": 50,
+          "source": "deterministic"
+        },
+        {
+          "key": "content",
+          "label": "Alternatif İçerik",
+          "score": 100,
+          "source": "deterministic"
+        },
+        {
+          "key": "forms",
+          "label": "Formlar",
+          "score": 100,
+          "source": "deterministic"
+        },
+        {
+          "key": "interaction",
+          "label": "Etkileşim",
+          "score": 0,
+          "source": "deterministic"
+        },
+        {
+          "key": "semantics",
+          "label": "Semantik Yapı",
+          "score": 74,
+          "source": "deterministic"
+        }
+      ]
+    },
+    "norman": {
+      "score": 82,
+      "principles": [
+        {
+          "principle": "Görünürlük",
+          "score": 85,
+          "rationale": "Sayfa genelinde başlıklar, menü düğmeleri ve arama çubuğu görünür durumda, ancak bazı kaydırıcı düğmeleri (E036, E037) açıklayıcı metin içermiyor.",
+          "runScores": [
+            85,
+            85,
+            75
+          ],
+          "deviation": 10
+        },
+        {
+          "principle": "Geri Bildirim",
+          "score": null,
+          "rationale": "Statik anlık görüntü olduğu için durum mesajı, aria-live, aria-current veya ilerleme göstergeleri gibi etkileşim durumları gözlemlenememiştir.",
+          "runScores": [
+            null,
+            null,
+            null
+          ],
+          "deviation": null
+        },
+        {
+          "principle": "Kısıtlar",
+          "score": 75,
+          "rationale": "Form alanları ve girdiler için zorunlu veya kısıtlı alan sinyalleri yetersizdir, sayfa sinyallerinde constrained_fields sıfır olarak bildirilmiştir.",
+          "runScores": [
+            90,
+            75,
+            70
+          ],
+          "deviation": 20
+        },
+        {
+          "principle": "Eşleme",
+          "score": 85,
+          "rationale": "Arama çubukları ve hızlı işlem menüleri kullanıcıların zihinsel modellerine uygun konumlandırılmıştır.",
+          "runScores": [
+            90,
+            80,
+            85
+          ],
+          "deviation": 10
+        },
+        {
+          "principle": "Tutarlılık",
+          "score": 85,
+          "rationale": "Genel tasarım dili ve bileşen yapıları tutarlı, ancak bazı ikon butonlarında erişilebilir isim eksikliği standart dışı kalıyor.",
+          "runScores": [
+            85,
+            85,
+            85
+          ],
+          "deviation": 0
+        },
+        {
+          "principle": "Sağlarlık / Affordance",
+          "score": 80,
+          "rationale": "Bağlantı ve buton öğeleri tıklanabilir olduğunu açıkça hissettirmektedir (E008, E009 vb.), fakat bazı düğmelerin imleç ve erişilebilirlik ipuçları eksiktir.",
+          "runScores": [
+            85,
+            80,
+            70
+          ],
+          "deviation": 15
+        }
+      ]
+    },
+    "total": 56
+  },
+  "deterministic": {
+    "engine": {
+      "name": "axe-core",
+      "version": "4.14.0"
+    },
+    "testedAt": "2026-12-25T11:19:12.450Z",
+    "page": {
+      "url": "https://samsun.bel.tr/",
+      "title": "Samsun Büyükşehir Belediyesi",
+      "lang": "tr"
+    },
+    "stats": {
+      "findings": 37,
+      "axePassRules": 29,
+      "axeIncompleteRules": 4,
+      "rejectedAxeNodesWithoutLiveSelector": 0,
+      "interactiveElementsTested": 122,
+      "axeViolationsOutsideScope": []
+    },
+    "findings": [
+      {
+        "id": "det-button-name-1",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.ring-offset-background.transform-gpu:nth-of-type(1) > button.w-10.h-10:nth-of-type(1)",
+        "evidence": {
+          "html": "<button class=\"w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[#253C4F] hove\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-2",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.ring-offset-background.transform-gpu:nth-of-type(1) > button.w-10.h-10:nth-of-type(2)",
+        "evidence": {
+          "html": "<button class=\"w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[#253C4F] hove\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-3",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "button.w-11.h-11:nth-of-type(1)",
+        "evidence": {
+          "html": "<button class=\"w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#253C4F] shadow-sm hover:bg-[\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-4",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "button.w-11.h-11:nth-of-type(2)",
+        "evidence": {
+          "html": "<button class=\"w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#253C4F] shadow-sm hover:bg-[\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-5",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(1)",
+        "evidence": {
+          "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-6",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(2)",
+        "evidence": {
+          "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-7",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(3)",
+        "evidence": {
+          "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-8 bg-white\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-8",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(4)",
+        "evidence": {
+          "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-9",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(5)",
+        "evidence": {
+          "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-10",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.flex.items-end:nth-of-type(1) > div.flex.items-center:nth-of-type(2) > div.flex.gap-2 > button.w-10.h-10:nth-of-type(1)",
+        "evidence": {
+          "html": "<button class=\"w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#002E6D] hover:bg-[#FF8C00] h\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-11",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "div.flex.items-end:nth-of-type(1) > div.flex.items-center:nth-of-type(2) > div.flex.gap-2 > button.w-10.h-10:nth-of-type(2)",
+        "evidence": {
+          "html": "<button class=\"w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#002E6D] hover:bg-[#FF8C00] h\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-12",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "button.absolute.left-0:nth-of-type(1)",
+        "evidence": {
+          "html": "<button class=\"absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white flex items-center just\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-button-name-13",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "button-name",
+        "rule": "WCAG 4.1.2",
+        "severity": "critical",
+        "title": "Buttons must have discernible text",
+        "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+        "selector": "button.absolute.right-0:nth-of-type(2)",
+        "evidence": {
+          "html": "<button class=\"absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white flex items-center jus\">",
+          "measured": "Element does not have inner text that is visible to screen readers",
+          "expected": "Buttons must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-1",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 2.33 (foreground color: #ffffff, background color: #ff8c00, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "div.relative.group:nth-of-type(1) > button.whitespace-nowrap.px-3 > span.truncate",
+        "evidence": {
+          "html": "<span class=\"truncate\">",
+          "measured": "Element has insufficient color contrast of 2.33 (foreground color: #ffffff, background color: #ff8c00, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-2",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "a.flex.flex-col:nth-of-type(1) > span.absolute.font-bold",
+        "evidence": {
+          "html": "<span class=\"absolute bottom-3.5 left-3.5 xl:bottom-4 xl:left-4 text-[#FF8C00] font-bold text-[10px] xl:text-[11p\">",
+          "measured": "Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-3",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "a.flex.flex-col:nth-of-type(2) > span.absolute.font-bold",
+        "evidence": {
+          "html": "<span class=\"absolute bottom-3.5 left-3.5 xl:bottom-4 xl:left-4 text-[#FF8C00] font-bold text-[10px] xl:text-[11p\">",
+          "measured": "Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-4",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "a.flex.flex-col:nth-of-type(3) > span.absolute.font-bold",
+        "evidence": {
+          "html": "<span class=\"absolute bottom-3.5 left-3.5 xl:bottom-4 xl:left-4 text-[#FF8C00] font-bold text-[10px] xl:text-[11p\">",
+          "measured": "Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-5",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 2.33 (foreground color: #ffffff, background color: #ff8c00, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "selector": "div.min-w-0.shrink-0:nth-of-type(3) > div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > div.inline-block.px-3",
+        "evidence": {
+          "html": "<div class=\"bg-[#FF8C00] inline-block px-3 py-1.5 rounded-[10px] font-bold text-[11px] uppercase mb-3 shadow-lg\">",
+          "measured": "Element has insufficient color contrast of 2.33 (foreground color: #ffffff, background color: #ff8c00, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-color-contrast-6",
+        "source": "deterministic",
+        "category": "visual",
+        "ruleId": "color-contrast",
+        "rule": "WCAG 1.4.3",
+        "severity": "high",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "explanation": "Fix any of the following: Element has insufficient color contrast of 3.46 (foreground color: #6984a5, background color: #eff3f8, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "selector": "div.relative.z-10:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > p.font-medium",
+        "evidence": {
+          "html": "<p class=\"text-[#6984A5] text-[16px] md:text-[18px] font-medium\">",
+          "measured": "Element has insufficient color contrast of 3.46 (foreground color: #6984a5, background color: #eff3f8, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.",
+          "expected": "Elements must meet minimum color contrast ratio thresholds",
+          "highlightable": true
+        },
+        "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+      },
+      {
+        "id": "det-heading-order-1",
+        "source": "deterministic",
+        "category": "semantics",
+        "ruleId": "heading-order",
+        "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+        "severity": "medium",
+        "title": "Heading levels should only increase by one",
+        "explanation": "Fix any of the following: Heading order invalid",
+        "selector": "a.flex.flex-col:nth-of-type(1) > div.flex-1.min-w-0:nth-of-type(1) > h4.font-extrabold.uppercase",
+        "evidence": {
+          "html": "<h4 class=\"text-[#1D4F91] font-extrabold text-[13px] sm:text-[14px] 2xl:text-[16px] uppercase leading-snug grou\">",
+          "measured": "Heading order invalid",
+          "expected": "Heading levels should only increase by one",
+          "highlightable": true
+        },
+        "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+      },
+      {
+        "id": "det-heading-order-2",
+        "source": "deterministic",
+        "category": "semantics",
+        "ruleId": "heading-order",
+        "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+        "severity": "medium",
+        "title": "Heading levels should only increase by one",
+        "explanation": "Fix any of the following: Heading order invalid",
+        "selector": "div.min-w-0.shrink-0:nth-of-type(1) > a.group.block > div.flex.flex-col > div.bg-white.p-5:nth-of-type(2) > h4.font-bold.leading-snug",
+        "evidence": {
+          "html": "<h4 class=\"text-[#002E6D] font-bold text-[14px] leading-snug line-clamp-2 mb-4 group-hover:text-[#FF8C00] trans\">",
+          "measured": "Heading order invalid",
+          "expected": "Heading levels should only increase by one",
+          "highlightable": true
+        },
+        "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+      },
+      {
+        "id": "det-heading-order-3",
+        "source": "deterministic",
+        "category": "semantics",
+        "ruleId": "heading-order",
+        "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+        "severity": "medium",
+        "title": "Heading levels should only increase by one",
+        "explanation": "Fix any of the following: Heading order invalid",
+        "selector": "div.min-w-0.shrink-0:nth-of-type(1) > a.group.block > div.backdrop-blur-md.p-2 > div.flex.flex-col:nth-of-type(2) > h4.text-white.font-bold",
+        "evidence": {
+          "html": "<h4 class=\"text-white font-bold text-[18px] leading-[1.8] uppercase tracking-normal mb-8 min-h-16\">",
+          "measured": "Heading order invalid",
+          "expected": "Heading levels should only increase by one",
+          "highlightable": true
+        },
+        "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-1",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.flex.gap-3:nth-of-type(2) > a.rounded-xl.flex:nth-of-type(1)",
+        "evidence": {
+          "html": "<a class=\"w-8.5 h-8.5 xl:w-9.5 xl:h-9.5 rounded-xl bg-[#A78851] flex items-center justify-center text-white ho\" href=\"https://www.facebook.com/halitdoganbsk\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-2",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.flex.gap-3:nth-of-type(2) > a.rounded-xl.flex:nth-of-type(2)",
+        "evidence": {
+          "html": "<a class=\"w-8.5 h-8.5 xl:w-9.5 xl:h-9.5 rounded-xl bg-[#A78851] flex items-center justify-center text-white ho\" href=\"https://x.com/halitdoganbsk\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-3",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "div.flex.gap-3:nth-of-type(2) > a.rounded-xl.flex:nth-of-type(3)",
+        "evidence": {
+          "html": "<a class=\"w-8.5 h-8.5 xl:w-9.5 xl:h-9.5 rounded-xl bg-[#A78851] flex items-center justify-center text-white ho\" href=\"https://www.instagram.com/halitdoganbsk/\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-4",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "a.w-12.h-12:nth-of-type(1)",
+        "evidence": {
+          "html": "<a target=\"_blank\" class=\"w-12 h-12 md:w-[80px] md:h-[80px] rounded-xl md:rounded-[20px] flex items-center justify-center bg-[\" href=\"https://www.facebook.com/samsunbsb\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-5",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "a.w-12.h-12:nth-of-type(2)",
+        "evidence": {
+          "html": "<a target=\"_blank\" class=\"w-12 h-12 md:w-[80px] md:h-[80px] rounded-xl md:rounded-[20px] flex items-center justify-center bg-[\" href=\"https://x.com/samsunbsb\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-6",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "a.w-12.h-12:nth-of-type(3)",
+        "evidence": {
+          "html": "<a target=\"_blank\" class=\"w-12 h-12 md:w-[80px] md:h-[80px] rounded-xl md:rounded-[20px] flex items-center justify-center bg-[\" href=\"https://www.instagram.com/samsunbsb/\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-link-name-7",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "link-name",
+        "rule": "WCAG 2.4.4",
+        "severity": "high",
+        "title": "Links must have discernible text",
+        "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+        "selector": "a.w-12.h-12:nth-of-type(4)",
+        "evidence": {
+          "html": "<a target=\"_blank\" class=\"w-12 h-12 md:w-[80px] md:h-[80px] rounded-xl md:rounded-[20px] flex items-center justify-center bg-[\" href=\"https://www.youtube.com/@SBBTV55\">",
+          "measured": "Element does not have text that is visible to screen readers",
+          "expected": "Links must have discernible text",
+          "highlightable": true
+        },
+        "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-1",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (10.7px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 10.6px instead of at least 24px.",
+        "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(3)",
+        "evidence": {
+          "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-8 bg-white\">",
+          "measured": "32×8 px; Target has insufficient size (10.7px by 8px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-2",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px.",
+        "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(4)",
+        "evidence": {
+          "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+          "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-3",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px.",
+        "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(5)",
+        "evidence": {
+          "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+          "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-4",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (40px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px.",
+        "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(1)",
+        "evidence": {
+          "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 1\">",
+          "measured": "40×8 px; Target has insufficient size (40px by 8px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-5",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+        "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(2)",
+        "evidence": {
+          "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 2\">",
+          "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-6",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+        "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(3)",
+        "evidence": {
+          "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 3\">",
+          "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-7",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+        "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(4)",
+        "evidence": {
+          "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 4\">",
+          "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      },
+      {
+        "id": "det-target-size-8",
+        "source": "deterministic",
+        "category": "interaction",
+        "ruleId": "target-size",
+        "rule": "WCAG 2.5.8",
+        "severity": "high",
+        "title": "All touch targets must be 24px large, or leave sufficient space",
+        "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+        "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(5)",
+        "evidence": {
+          "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 5\">",
+          "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+          "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+          "highlightable": true
+        },
+        "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+      }
+    ]
+  },
+  "llm": {
+    "provider": "google-gemini",
+    "model": "gemini-3.5-flash-lite",
+    "testedAt": "2026-12-25T11:19:27.350Z",
+    "score": 82,
+    "principles": [
+      {
+        "principle": "Görünürlük",
+        "score": 85,
+        "rationale": "Sayfa genelinde başlıklar, menü düğmeleri ve arama çubuğu görünür durumda, ancak bazı kaydırıcı düğmeleri (E036, E037) açıklayıcı metin içermiyor.",
+        "runScores": [
+          85,
+          85,
+          75
+        ],
+        "deviation": 10
+      },
+      {
+        "principle": "Geri Bildirim",
+        "score": null,
+        "rationale": "Statik anlık görüntü olduğu için durum mesajı, aria-live, aria-current veya ilerleme göstergeleri gibi etkileşim durumları gözlemlenememiştir.",
+        "runScores": [
+          null,
+          null,
+          null
+        ],
+        "deviation": null
+      },
+      {
+        "principle": "Kısıtlar",
+        "score": 75,
+        "rationale": "Form alanları ve girdiler için zorunlu veya kısıtlı alan sinyalleri yetersizdir, sayfa sinyallerinde constrained_fields sıfır olarak bildirilmiştir.",
+        "runScores": [
+          90,
+          75,
+          70
+        ],
+        "deviation": 20
+      },
+      {
+        "principle": "Eşleme",
+        "score": 85,
+        "rationale": "Arama çubukları ve hızlı işlem menüleri kullanıcıların zihinsel modellerine uygun konumlandırılmıştır.",
+        "runScores": [
+          90,
+          80,
+          85
+        ],
+        "deviation": 10
+      },
+      {
+        "principle": "Tutarlılık",
+        "score": 85,
+        "rationale": "Genel tasarım dili ve bileşen yapıları tutarlı, ancak bazı ikon butonlarında erişilebilir isim eksikliği standart dışı kalıyor.",
+        "runScores": [
+          85,
+          85,
+          85
+        ],
+        "deviation": 0
+      },
+      {
+        "principle": "Sağlarlık / Affordance",
+        "score": 80,
+        "rationale": "Bağlantı ve buton öğeleri tıklanabilir olduğunu açıkça hissettirmektedir (E008, E009 vb.), fakat bazı düğmelerin imleç ve erişilebilirlik ipuçları eksiktir.",
+        "runScores": [
+          85,
+          80,
+          70
+        ],
+        "deviation": 15
+      }
+    ],
+    "findings": [
+      {
+        "id": "llm-E036-1",
+        "source": "llm",
+        "category": "norman",
+        "principle": "Görünürlük",
+        "rule": "Norman: Görünürlük",
+        "severity": "medium",
+        "title": "İkon Butonlarında Eksik Erişilebilir İsim",
+        "explanation": "E036 ve E037 ID'li butonlar görsel olarak mevcut ancak ekran okuyucular veya kullanıcılar için açıklayıcı bir accessible_name barındırmıyor.",
+        "selector": "div.ring-offset-background.transform-gpu:nth-of-type(1) > button.w-10.h-10:nth-of-type(1)",
+        "evidence": {
+          "evidenceId": "E036",
+          "html": "<button class=\"w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[#253C4F] hove\">",
+          "measured": "40×40 px; rol=button",
+          "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+          "highlightable": true
+        },
+        "fix": "Butonlara uygun aria-label nitelikleri eklenerek ne işe yaradıkları belirtilmelidir.",
+        "seenInRuns": 2,
+        "principleVotes": {
+          "Görünürlük": 2
+        }
+      }
+    ],
+    "consistency": {
+      "method": "Aynı kanıt paketi, ilke başına medyan",
+      "requestedRuns": 3,
+      "completedRuns": 3,
+      "errors": [],
+      "runScores": [
+        87,
+        81,
+        77
+      ],
+      "scoreDeviation": 10,
+      "maxPrincipleDeviation": 20,
+      "limit": 10,
+      "exceedsLimit": true,
+      "unstableFindingCount": 1
+    },
+    "hallucinationControl": {
+      "scope": "Tüm tekrarların toplamı; yalnızca öğenin varlığı denetlenir, yorumun doğruluğu elle kontrol edilmelidir.",
+      "rawFindingCount": 3,
+      "rejectedFindingCount": 0,
+      "displayedFindingCount": 1,
+      "rejectedRate": 0
+    },
+    "runs": [
+      {
+        "provider": "google-gemini",
+        "model": "gemini-3.5-flash-lite",
+        "testedAt": "2026-12-25T11:19:16.730Z",
+        "score": 87,
+        "principles": [
+          {
+            "principle": "Görünürlük",
+            "score": 85,
+            "rationale": "Sayfa genelinde başlıklar, menü düğmeleri ve arama çubuğu görünür durumda, ancak bazı kaydırıcı düğmeleri (E036, E037) açıklayıcı metin içermiyor."
+          },
+          {
+            "principle": "Geri Bildirim",
+            "score": null,
+            "rationale": "Statik anlık görüntü olduğu için durum mesajı, aria-live, aria-current veya ilerleme göstergeleri gibi etkileşim durumları gözlemlenememiştir."
+          },
+          {
+            "principle": "Kısıtlar",
+            "score": 90,
+            "rationale": "Arama input alanı ve butonlar yerleşime uygun şekilde sınırlanmış, form elemanlarında temel kısıtlar mevcut."
+          },
+          {
+            "principle": "Eşleme",
+            "score": 90,
+            "rationale": "Navigasyon ve buton öğelerinin konumları kullanıcı alışkanlıklarına ve mantıksal beklentilere uygun olarak yerleştirilmiştir."
+          },
+          {
+            "principle": "Tutarlılık",
+            "score": 85,
+            "rationale": "Genel tasarım dili ve bileşen yapıları tutarlı, ancak bazı ikon butonlarında erişilebilir isim eksikliği standart dışı kalıyor."
+          },
+          {
+            "principle": "Sağlarlık / Affordance",
+            "score": 85,
+            "rationale": "Bağlantılar ve butonlar tıklanabilir olduklarını belirten görsel ipuçlarına sahip, ancak bazı simge düğmelerin cursor ve rol tanımları eksik."
+          }
+        ],
+        "findings": [
+          {
+            "id": "llm-E036-1",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "medium",
+            "title": "İkon Butonlarında Eksik Erişilebilir İsim",
+            "explanation": "E036 ve E037 ID'li butonlar görsel olarak mevcut ancak ekran okuyucular veya kullanıcılar için açıklayıcı bir accessible_name barındırmıyor.",
+            "selector": "div.ring-offset-background.transform-gpu:nth-of-type(1) > button.w-10.h-10:nth-of-type(1)",
+            "evidence": {
+              "evidenceId": "E036",
+              "html": "<button class=\"w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[#253C4F] hove\">",
+              "measured": "40×40 px; rol=button",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Butonlara uygun aria-label nitelikleri eklenerek ne işe yaradıkları belirtilmelidir."
+          }
+        ],
+        "usage": {
+          "promptTokenCount": 15609,
+          "candidatesTokenCount": 565,
+          "totalTokenCount": 16174,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 15609
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "hallucinationControl": {
+          "rawFindingCount": 1,
+          "rejectedFindingCount": 0,
+          "displayedFindingCount": 1,
+          "rejectedRate": 0
+        }
+      },
+      {
+        "provider": "google-gemini",
+        "model": "gemini-3.5-flash-lite",
+        "testedAt": "2026-12-25T11:19:21.148Z",
+        "score": 81,
+        "principles": [
+          {
+            "principle": "Görünürlük",
+            "score": 85,
+            "rationale": "Sayfa genelinde arama kutusu, menü düğmeleri ve bağlantılar belirgin şekilde sunulmuştur; ancak E002, E036 gibi bazı butonların accessible_name değerleri boştur."
+          },
+          {
+            "principle": "Geri Bildirim",
+            "score": null,
+            "rationale": "Statik anlık görüntü incelenmiştir; etkileşim durumları, durum mesajları, aria-live, aria-current, aria-expanded veya ilerleme göstergesi gibi statik bir kanıt gözlemlenmemiştir."
+          },
+          {
+            "principle": "Kısıtlar",
+            "score": 75,
+            "rationale": "Form alanları ve girdiler için zorunlu veya kısıtlı alan sinyalleri yetersizdir, sayfa sinyallerinde constrained_fields sıfır olarak bildirilmiştir."
+          },
+          {
+            "principle": "Eşleme",
+            "score": 80,
+            "rationale": "Navigasyon öğeleri ve hızlı işlemler mantıksal bir düzene sahiptir ancak bazı ikon butonlarında etiket eksikliği eşlemeyi zayıflatmaktadır."
+          },
+          {
+            "principle": "Tutarlılık",
+            "score": 85,
+            "rationale": "Aynı türdeki bağlantı ve buton tasarımları genel olarak tutarlıdır, ancak bazı butonlar metinli iken bazıları sadece ikon ve boş accessible_name içermektedir."
+          },
+          {
+            "principle": "Sağlarlık / Affordance",
+            "score": 80,
+            "rationale": "Bağlantı ve buton öğeleri tıklanabilir olduğunu açıkça hissettirmektedir (E008, E009 vb.), fakat bazı düğmelerin imleç ve erişilebilirlik ipuçları eksiktir."
+          }
+        ],
+        "findings": [
+          {
+            "id": "llm-E002-1",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "medium",
+            "title": "Menü Butonu İçin Eksik Erişilebilirlik Adı",
+            "explanation": "Menüyü açan buton aria-label içermesine rağmen accessible_name niteliği eksik veya yetersiz kalabilmektedir.",
+            "selector": "div.relative > button.inline-flex.items-center",
+            "evidence": {
+              "evidenceId": "E002",
+              "html": "<button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium disabled:pointer\" aria-expanded=\"false\" aria-label=\"Open menu\">",
+              "measured": "36×36 px; rol=button",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Butonun erişilebilir adını net bir şekilde tanımlayın veya aria-label değerini doğrulayın."
+          }
+        ],
+        "usage": {
+          "promptTokenCount": 15609,
+          "candidatesTokenCount": 609,
+          "totalTokenCount": 16218,
+          "cachedContentTokenCount": 13628,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 15609
+            }
+          ],
+          "cacheTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 13628
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "hallucinationControl": {
+          "rawFindingCount": 1,
+          "rejectedFindingCount": 0,
+          "displayedFindingCount": 1,
+          "rejectedRate": 0
+        }
+      },
+      {
+        "provider": "google-gemini",
+        "model": "gemini-3.5-flash-lite",
+        "testedAt": "2026-12-25T11:19:27.350Z",
+        "score": 77,
+        "principles": [
+          {
+            "principle": "Görünürlük",
+            "score": 75,
+            "rationale": "E003 ve E008 butonlarında arama işlevleri görünürdür, ancak bazı slider kontrol butonları (E036, E037) erişilebilir etiketlerden yoksun olduğu için durumları net değildir."
+          },
+          {
+            "principle": "Geri Bildirim",
+            "score": null,
+            "rationale": "Statik tek anlık görüntü gözlemlendiği; aria-live, aria-current, durum mesajı veya ilerleme göstergelerine dair etkileşim durumu kanıtı bulunmadığı için Geri Bildirim puanı null bırakılmıştır."
+          },
+          {
+            "principle": "Kısıtlar",
+            "score": 70,
+            "rationale": "Form alanlarında kısıtlayıcı veya zorunlu alan işaretleyicileri (page_signals kapsamında required_fields: 0) bulunmamaktadır, bu da kullanıcı girdilerinde fiziksel veya mantıksal kısıtları zayıflatmaktadır."
+          },
+          {
+            "principle": "Eşleme",
+            "score": 85,
+            "rationale": "Arama çubukları ve hızlı işlem menüleri kullanıcıların zihinsel modellerine uygun konumlandırılmıştır."
+          },
+          {
+            "principle": "Tutarlılık",
+            "score": 85,
+            "rationale": "Sayfa genelinde butonlar, bağlantılar ve başlık stilleri belirli bir tasarım diline ve tutarlılığa sahiptir."
+          },
+          {
+            "principle": "Sağlarlık / Affordance",
+            "score": 70,
+            "rationale": "E036 ve E037 gibi bazı ikon butonlarının aria etiketleri eksiktir ve tıklanabilirlik ipuçları zayıftır."
+          }
+        ],
+        "findings": [
+          {
+            "id": "llm-E036-1",
+            "source": "llm",
+            "category": "norman",
+            "principle": "Görünürlük",
+            "rule": "Norman: Görünürlük",
+            "severity": "medium",
+            "title": "Eksik Erişilebilir Etiket",
+            "explanation": "E036 seçicisine sahip butonun erişilebilir adı (accessible_name) bulunmamaktadır ve ne işe yaradığı görsel olarak belirsizdir.",
+            "selector": "div.ring-offset-background.transform-gpu:nth-of-type(1) > button.w-10.h-10:nth-of-type(1)",
+            "evidence": {
+              "evidenceId": "E036",
+              "html": "<button class=\"w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[#253C4F] hove\">",
+              "measured": "40×40 px; rol=button",
+              "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+              "highlightable": true
+            },
+            "fix": "Butona açıklayıcı bir aria-label veya görünen bir metin ekleyin."
+          }
+        ],
+        "usage": {
+          "promptTokenCount": 15609,
+          "candidatesTokenCount": 585,
+          "totalTokenCount": 16194,
+          "cachedContentTokenCount": 13628,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 15609
+            }
+          ],
+          "cacheTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 13628
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "hallucinationControl": {
+          "rawFindingCount": 1,
+          "rejectedFindingCount": 0,
+          "displayedFindingCount": 1,
+          "rejectedRate": 0
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "det-button-name-1",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.ring-offset-background.transform-gpu:nth-of-type(1) > button.w-10.h-10:nth-of-type(1)",
+      "evidence": {
+        "html": "<button class=\"w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[#253C4F] hove\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-2",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.ring-offset-background.transform-gpu:nth-of-type(1) > button.w-10.h-10:nth-of-type(2)",
+      "evidence": {
+        "html": "<button class=\"w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[#253C4F] hove\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-3",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "button.w-11.h-11:nth-of-type(1)",
+      "evidence": {
+        "html": "<button class=\"w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#253C4F] shadow-sm hover:bg-[\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-4",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "button.w-11.h-11:nth-of-type(2)",
+      "evidence": {
+        "html": "<button class=\"w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#253C4F] shadow-sm hover:bg-[\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-5",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(1)",
+      "evidence": {
+        "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-6",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(2)",
+      "evidence": {
+        "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-7",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(3)",
+      "evidence": {
+        "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-8 bg-white\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-8",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(4)",
+      "evidence": {
+        "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-9",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(5)",
+      "evidence": {
+        "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-10",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.flex.items-end:nth-of-type(1) > div.flex.items-center:nth-of-type(2) > div.flex.gap-2 > button.w-10.h-10:nth-of-type(1)",
+      "evidence": {
+        "html": "<button class=\"w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#002E6D] hover:bg-[#FF8C00] h\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-11",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "div.flex.items-end:nth-of-type(1) > div.flex.items-center:nth-of-type(2) > div.flex.gap-2 > button.w-10.h-10:nth-of-type(2)",
+      "evidence": {
+        "html": "<button class=\"w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#002E6D] hover:bg-[#FF8C00] h\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-12",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "button.absolute.left-0:nth-of-type(1)",
+      "evidence": {
+        "html": "<button class=\"absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white flex items-center just\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-button-name-13",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "button-name",
+      "rule": "WCAG 4.1.2",
+      "severity": "critical",
+      "title": "Buttons must have discernible text",
+      "explanation": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not h",
+      "selector": "button.absolute.right-0:nth-of-type(2)",
+      "evidence": {
+        "html": "<button class=\"absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white flex items-center jus\">",
+        "measured": "Element does not have inner text that is visible to screen readers",
+        "expected": "Buttons must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Düğmeye görünür metin veya açıklayıcı bir erişilebilir ad ekleyin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-1",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 2.33 (foreground color: #ffffff, background color: #ff8c00, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "div.relative.group:nth-of-type(1) > button.whitespace-nowrap.px-3 > span.truncate",
+      "evidence": {
+        "html": "<span class=\"truncate\">",
+        "measured": "Element has insufficient color contrast of 2.33 (foreground color: #ffffff, background color: #ff8c00, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-2",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "a.flex.flex-col:nth-of-type(1) > span.absolute.font-bold",
+      "evidence": {
+        "html": "<span class=\"absolute bottom-3.5 left-3.5 xl:bottom-4 xl:left-4 text-[#FF8C00] font-bold text-[10px] xl:text-[11p\">",
+        "measured": "Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-3",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "a.flex.flex-col:nth-of-type(2) > span.absolute.font-bold",
+      "evidence": {
+        "html": "<span class=\"absolute bottom-3.5 left-3.5 xl:bottom-4 xl:left-4 text-[#FF8C00] font-bold text-[10px] xl:text-[11p\">",
+        "measured": "Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-4",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "a.flex.flex-col:nth-of-type(3) > span.absolute.font-bold",
+      "evidence": {
+        "html": "<span class=\"absolute bottom-3.5 left-3.5 xl:bottom-4 xl:left-4 text-[#FF8C00] font-bold text-[10px] xl:text-[11p\">",
+        "measured": "Element has insufficient color contrast of 1.93 (foreground color: #ff8c00, background color: #e2ebf3, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-5",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 2.33 (foreground color: #ffffff, background color: #ff8c00, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+      "selector": "div.min-w-0.shrink-0:nth-of-type(3) > div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > div.inline-block.px-3",
+      "evidence": {
+        "html": "<div class=\"bg-[#FF8C00] inline-block px-3 py-1.5 rounded-[10px] font-bold text-[11px] uppercase mb-3 shadow-lg\">",
+        "measured": "Element has insufficient color contrast of 2.33 (foreground color: #ffffff, background color: #ff8c00, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-color-contrast-6",
+      "source": "deterministic",
+      "category": "visual",
+      "ruleId": "color-contrast",
+      "rule": "WCAG 1.4.3",
+      "severity": "high",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "explanation": "Fix any of the following: Element has insufficient color contrast of 3.46 (foreground color: #6984a5, background color: #eff3f8, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "selector": "div.relative.z-10:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > p.font-medium",
+      "evidence": {
+        "html": "<p class=\"text-[#6984A5] text-[16px] md:text-[18px] font-medium\">",
+        "measured": "Element has insufficient color contrast of 3.46 (foreground color: #6984a5, background color: #eff3f8, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.",
+        "expected": "Elements must meet minimum color contrast ratio thresholds",
+        "highlightable": true
+      },
+      "fix": "Metin ve arka plan renklerini WCAG AA kontrast eşiğini karşılayacak şekilde değiştirin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+    },
+    {
+      "id": "det-heading-order-1",
+      "source": "deterministic",
+      "category": "semantics",
+      "ruleId": "heading-order",
+      "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+      "severity": "medium",
+      "title": "Heading levels should only increase by one",
+      "explanation": "Fix any of the following: Heading order invalid",
+      "selector": "a.flex.flex-col:nth-of-type(1) > div.flex-1.min-w-0:nth-of-type(1) > h4.font-extrabold.uppercase",
+      "evidence": {
+        "html": "<h4 class=\"text-[#1D4F91] font-extrabold text-[13px] sm:text-[14px] 2xl:text-[16px] uppercase leading-snug grou\">",
+        "measured": "Heading order invalid",
+        "expected": "Heading levels should only increase by one",
+        "highlightable": true
+      },
+      "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+    },
+    {
+      "id": "det-heading-order-2",
+      "source": "deterministic",
+      "category": "semantics",
+      "ruleId": "heading-order",
+      "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+      "severity": "medium",
+      "title": "Heading levels should only increase by one",
+      "explanation": "Fix any of the following: Heading order invalid",
+      "selector": "div.min-w-0.shrink-0:nth-of-type(1) > a.group.block > div.flex.flex-col > div.bg-white.p-5:nth-of-type(2) > h4.font-bold.leading-snug",
+      "evidence": {
+        "html": "<h4 class=\"text-[#002E6D] font-bold text-[14px] leading-snug line-clamp-2 mb-4 group-hover:text-[#FF8C00] trans\">",
+        "measured": "Heading order invalid",
+        "expected": "Heading levels should only increase by one",
+        "highlightable": true
+      },
+      "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+    },
+    {
+      "id": "det-heading-order-3",
+      "source": "deterministic",
+      "category": "semantics",
+      "ruleId": "heading-order",
+      "rule": "En iyi uygulama (WCAG 1.3.1 ile ilişkili)",
+      "severity": "medium",
+      "title": "Heading levels should only increase by one",
+      "explanation": "Fix any of the following: Heading order invalid",
+      "selector": "div.min-w-0.shrink-0:nth-of-type(1) > a.group.block > div.backdrop-blur-md.p-2 > div.flex.flex-col:nth-of-type(2) > h4.text-white.font-bold",
+      "evidence": {
+        "html": "<h4 class=\"text-white font-bold text-[18px] leading-[1.8] uppercase tracking-normal mb-8 min-h-16\">",
+        "measured": "Heading order invalid",
+        "expected": "Heading levels should only increase by one",
+        "highlightable": true
+      },
+      "fix": "Başlık seviyelerini içerik hiyerarşisine göre sıralayın ve seviye atlamalarını giderin.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-1",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.flex.gap-3:nth-of-type(2) > a.rounded-xl.flex:nth-of-type(1)",
+      "evidence": {
+        "html": "<a class=\"w-8.5 h-8.5 xl:w-9.5 xl:h-9.5 rounded-xl bg-[#A78851] flex items-center justify-center text-white ho\" href=\"https://www.facebook.com/halitdoganbsk\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-2",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.flex.gap-3:nth-of-type(2) > a.rounded-xl.flex:nth-of-type(2)",
+      "evidence": {
+        "html": "<a class=\"w-8.5 h-8.5 xl:w-9.5 xl:h-9.5 rounded-xl bg-[#A78851] flex items-center justify-center text-white ho\" href=\"https://x.com/halitdoganbsk\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-3",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "div.flex.gap-3:nth-of-type(2) > a.rounded-xl.flex:nth-of-type(3)",
+      "evidence": {
+        "html": "<a class=\"w-8.5 h-8.5 xl:w-9.5 xl:h-9.5 rounded-xl bg-[#A78851] flex items-center justify-center text-white ho\" href=\"https://www.instagram.com/halitdoganbsk/\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-4",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "a.w-12.h-12:nth-of-type(1)",
+      "evidence": {
+        "html": "<a target=\"_blank\" class=\"w-12 h-12 md:w-[80px] md:h-[80px] rounded-xl md:rounded-[20px] flex items-center justify-center bg-[\" href=\"https://www.facebook.com/samsunbsb\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-5",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "a.w-12.h-12:nth-of-type(2)",
+      "evidence": {
+        "html": "<a target=\"_blank\" class=\"w-12 h-12 md:w-[80px] md:h-[80px] rounded-xl md:rounded-[20px] flex items-center justify-center bg-[\" href=\"https://x.com/samsunbsb\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-6",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "a.w-12.h-12:nth-of-type(3)",
+      "evidence": {
+        "html": "<a target=\"_blank\" class=\"w-12 h-12 md:w-[80px] md:h-[80px] rounded-xl md:rounded-[20px] flex items-center justify-center bg-[\" href=\"https://www.instagram.com/samsunbsb/\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-link-name-7",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "link-name",
+      "rule": "WCAG 2.4.4",
+      "severity": "high",
+      "title": "Links must have discernible text",
+      "explanation": "Fix all of the following: Element is in tab order and does not have accessible text Fix any of the following: Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title at",
+      "selector": "a.w-12.h-12:nth-of-type(4)",
+      "evidence": {
+        "html": "<a target=\"_blank\" class=\"w-12 h-12 md:w-[80px] md:h-[80px] rounded-xl md:rounded-[20px] flex items-center justify-center bg-[\" href=\"https://www.youtube.com/@SBBTV55\">",
+        "measured": "Element does not have text that is visible to screen readers",
+        "expected": "Links must have discernible text",
+        "highlightable": true
+      },
+      "fix": "Bağlantının hedefini açıklayan ayırt edici bir erişilebilir ad sağlayın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-1",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (10.7px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 10.6px instead of at least 24px.",
+      "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(3)",
+      "evidence": {
+        "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-8 bg-white\">",
+        "measured": "32×8 px; Target has insufficient size (10.7px by 8px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-2",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px.",
+      "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(4)",
+      "evidence": {
+        "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+        "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-3",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px.",
+      "selector": "div.relative.w-full > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(5)",
+      "evidence": {
+        "html": "<button class=\"h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/60\">",
+        "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-4",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (40px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px.",
+      "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(1)",
+      "evidence": {
+        "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 1\">",
+        "measured": "40×8 px; Target has insufficient size (40px by 8px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-5",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+      "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(2)",
+      "evidence": {
+        "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 2\">",
+        "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-6",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+      "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(3)",
+      "evidence": {
+        "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 3\">",
+        "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-7",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+      "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(4)",
+      "evidence": {
+        "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 4\">",
+        "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "det-target-size-8",
+      "source": "deterministic",
+      "category": "interaction",
+      "ruleId": "target-size",
+      "rule": "WCAG 2.5.8",
+      "severity": "high",
+      "title": "All touch targets must be 24px large, or leave sufficient space",
+      "explanation": "Fix any of the following: Target has insufficient size (8px by 8px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+      "selector": "div.absolute.inset-0 > div.absolute.bottom-6:nth-of-type(2) > button.h-2.rounded-full:nth-of-type(5)",
+      "evidence": {
+        "html": "<button type=\"button\" class=\"h-2 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer focus:outline-none w\" aria-label=\"Slide 5\">",
+        "measured": "8×8 px; Target has insufficient size (8px by 8px, should be at least 24px by 24px)",
+        "expected": "En az 24×24 CSS px veya yeterli boşluk (WCAG 2.5.8 istisnaları)",
+        "highlightable": true
+      },
+      "fix": "Hedefi en az 24×24 CSS piksele büyütün veya komşu hedeflerle arasındaki boşluğu artırın.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI"
+    },
+    {
+      "id": "llm-E036-1",
+      "source": "llm",
+      "category": "norman",
+      "principle": "Görünürlük",
+      "rule": "Norman: Görünürlük",
+      "severity": "medium",
+      "title": "İkon Butonlarında Eksik Erişilebilir İsim",
+      "explanation": "E036 ve E037 ID'li butonlar görsel olarak mevcut ancak ekran okuyucular veya kullanıcılar için açıklayıcı bir accessible_name barındırmıyor.",
+      "selector": "div.ring-offset-background.transform-gpu:nth-of-type(1) > button.w-10.h-10:nth-of-type(1)",
+      "evidence": {
+        "evidenceId": "E036",
+        "html": "<button class=\"w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[#253C4F] hove\">",
+        "measured": "40×40 px; rol=button",
+        "expected": "İlkeye uygun, anlaşılır arayüz davranışı",
+        "highlightable": true
+      },
+      "fix": "Butonlara uygun aria-label nitelikleri eklenerek ne işe yaradıkları belirtilmelidir.",
+      "seenInRuns": 2,
+      "principleVotes": {
+        "Görünürlük": 2
+      }
+    }
+  ],
+  "privacy": {
+    "formValuesCollected": false,
+    "keystrokesCollected": false,
+    "screenshotSentToLlm": false,
+    "queryStringSentToLlm": false,
+    "apiKeyIncludedInReport": false,
+    "llmBlockedByRiskCheck": false,
+    "riskReasons": []
+  }
+}
