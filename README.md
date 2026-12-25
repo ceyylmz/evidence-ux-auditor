@@ -90,11 +90,11 @@ Paket statik tek bir anlık görüntüdür. Model bir ilkeyi değerlendirecek ka
 Gemini 3.8 Flash `temperature` ayarını dikkate almaz; bu nedenle kararlılık tekrar ile sağlanır. Aynı kanıt paketi üç kez değerlendirilir:
 
 - İlke skoru, puanların medyanıdır; tekrarların çoğunluğu puan vermemişse `null` olur.
-- Bulgu, aynı kanıt ve ilke çiftiyle tekrarların çoğunluğunda görülürse gösterilir.
+- Bulgu, aynı öğe için tekrarların çoğunluğunda görülürse gösterilir. İlke farklı yazılmışsa en çok kullanılan seçilir; dağılım `principleVotes` alanındadır.
 - Skor sapması (en yüksek − en düşük) ve en yüksek ilke sapması panelde ve `llm.consistency` alanında yazılır; 10 puan sınırı aşılırsa belirtilir.
 - Her tekrarın sonucu raporda `llm.runs` altında saklanır.
 
-Her tam analiz üç API isteği kullanır. Tekrarların bir kısmı başarısız olursa analiz tamamlananlarla sürer ve hatalar raporda yazılır.
+Her tam analiz üç API isteği kullanır. Yoğunluk (503), kota (429) ve sunucu (500) hatalarında istek 4, 10 ve 25 saniye arayla en fazla üç kez yeniden denenir. Tekrarların bir kısmı yine başarısız olursa analiz tamamlananlarla sürer ve hatalar raporda yazılır.
 
 LLM bulgusu geçerli bir kanıt kimliği taşımıyorsa veya seçici analiz sonunda DOM'da bulunamıyorsa reddedilir. Rapor, ham bulgu sayısı ile reddedilen bulgu oranını ayrıca içerir. Bu denetim yalnızca öğenin var olduğunu kanıtlar; yorumun doğruluğu elle kontrol edilmelidir.
 

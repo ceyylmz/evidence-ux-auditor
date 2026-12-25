@@ -75,9 +75,20 @@ Eklenti Chromium'a yüklendi ve sentetik bir sayfada çalıştırıldı. Gemini 
 | Üç farklı taklit yanıt | Medyan, sapma ve sınır aşımı doğru hesaplandı |
 | İki tekrar kota hatası verdiğinde | Kalan tekrarla tamamlandı, sapma "ölçülemedi" yazıldı |
 
+## 6. v1.2.1: gerçek raporlardan çıkan düzeltmeler
+
+v1.2.0 ile bir hastane sitesinde (`samsunsehir.saglik.gov.tr`) üç tam analiz yapıldı. Raporlarda görülen sorunlar:
+
+| Sorun | Düzeltme |
+|---|---|
+| 9 LLM tekrarından 3'ü 503 hatasıyla kayboldu | İstekler artan aralıklarla yeniden deneniyor |
+| Aynı öğedeki aynı sorun farklı ilkelere yazıldığında bulgu eleniyordu (E005, E006) | Eşleştirme öğeye göre yapılıyor, ilke oy çokluğuyla seçiliyor |
+| Bağlantı içindeki görselin alt metni kanıt paketine girmiyordu; LLM logo bağlantısını adsız sandı (E007) | Erişilebilir ad, içteki görsel ve `aria-label` metinlerini de içeriyor |
+
+Düzeltmeler taklit Gemini yanıtıyla Chromium'da test edildi.
+
 ## Henüz yapılmayanlar
 
-- Gerçek Gemini API anahtarıyla deneme
 - Üç gerçek sitede rapor üretimi
 - Aynı sayfada üç LLM tekrarının sapma ölçümü
 - Klavye ve ekran okuyucu ile manuel görev
