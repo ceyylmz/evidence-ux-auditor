@@ -1,0 +1,17 @@
+# Gizli bilgiler
+.env
+.env.*
+*.pem
+*.key
+
+# Paketler
+*.zip
+*.crx
+node_modules/
+
+# Sistem ve editör
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evidence UX Auditor</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div><p class="overline">EVIDENCE UX</p><h1>Auditor</h1></div>
+      <span class="version">v1.1.1</span>
+    </header>
+
+    <main>
+      <section class="page-card">
+        <span class="status-dot" id="pageDot"></span>
+        <div><h2 id="pageTitle">Aktif sayfa bekleniyor</h2><p id="pageUrl">—</p></div>
+      </section>
+
+      <section id="riskBanner" class="banner hidden" role="status"></section>
+
+      <section class="actions">
+        <button id="runDetButton" class="button primary" type="button"><span>⌁</span> Deterministik analizi çalıştır</button>
+        <button id="runAllButton" class="button secondary" type="button">Tam analiz: Deterministik + Norman</button>
+      </section>
+
+      <section id="progress" class="progress hidden" aria-live="polite">
+        <div class="spinner"></div><div><strong id="progressTitle">Analiz çalışıyor</strong><p id="progressText">Sayfa kanıtları toplanıyor…</p></div>
+      </section>
+
+      <section id="emptyState" class="empty-state">
+        <div class="radar" aria-hidden="true"><span></span></div>
+        <h2>Kanıt olmadan bulgu yok</h2>
+        <p>Her tespit ölçüm, CSS seçici ve doğrulanabilir bir kuralla birlikte üretilir.</p>
+        <div class="principles"><span>WCAG 2.2 AA</span><span>Norman × 6</span><span>JSON rapor</span></div>
+      </section>
+
+      <section id="results" class="results hidden">
+        <div class="score-hero">
+          <div class="score-ring" id="scoreRing"><div><strong id="totalScore">—</strong><span>/100</span></div></div>
+          <div class="score-copy"><p class="overline">AĞIRLIKLI TOPLAM</p><h2 id="scoreLabel">Analiz sonucu</h2><p id="scoreNote"></p></div>
+        </div>
+
+        <div class="split-scores">
+          <article><span>Deterministik</span><strong id="detScore">—</strong><small>%60 ağırlık</small></article>
+          <article><span>Norman / LLM</span><strong id="llmScore">—</strong><small>%40 ağırlık</small></article>
+        </div>
+
+        <div class="section-head"><h2>Kategori skorları</h2><span>0–100</span></div>
+        <div id="categoryList" class="category-list"></div>
+
+        <div class="section-head"><h2>Kanıtlı bulgular</h2><span id="findingCount">0 bulgu</span></div>
+        <div class="filter-row" role="group" aria-label="Bulgu filtresi">
+          <button class="filter active" data-filter="all">Tümü</button>
+          <button class="filter" data-filter="deterministic">Kod</button>
+          <button class="filter" data-filter="llm">Norman</button>
+        </div>
+        <div id="findingList" class="finding-list"></div>
+
+        <div class="export-row">
+          <button id="exportButton" class="button secondary" type="button">↓ JSON raporu indir</button>
+        </div>
+      </section>
+
+      <section class="llm-settings">
+        <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false">
+          <span><b>Norman / Gemini ayarları</b><small>İsteğe bağlı, açık onay gerektirir</small></span><i>⌄</i>
+        </button>
+        <div id="settingsBody" class="settings-body hidden">
+          <label for="apiKey">Gemini API anahtarı</label>
+          <div class="key-row"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Google AI Studio API anahtarı" /><button id="saveKeyButton" type="button">Oturumda tut</button></div>
+          <p class="field-note">Anahtar yalnızca <code>chrome.storage.session</code> belleğinde tutulur; tarayıcı yeniden başlatılınca silinir.</p>
+          <label for="modelSelect">Model</label>
+          <select id="modelSelect"><option value="gemini-3.8-flash">Gemini 3.8 Flash (ücretsiz katman)</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option></select>
+          <label class="consent"><input id="consentCheck" type="checkbox" /><span>Bu sayfanın herkese açık olduğunu ve maskelenmiş kanıt paketinin Gemini API’ye gönderilmesini onaylıyorum. Ücretsiz katmanda içerik Google ürünlerini geliştirmek için kullanılabilir.</span></label>
+          <div class="privacy-box"><strong>Gönderilmeyenler</strong><p>Form değerleri, tuş vuruşları, sorgu parametreleri, ekran görüntüsü ve API anahtarı rapora dahil edilmez.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>Yerel deterministik analiz</span><i></i><span>Kanıt doğrulama etkin</span></footer>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

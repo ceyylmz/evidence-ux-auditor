@@ -1,0 +1,199 @@
+# Evidence UX Auditor
+
+Evidence UX Auditor, açık olan web sayfasını iki bağımsız katmanda denetleyen bir Chrome Manifest V3 uzantısıdır:
+
+1. **Deterministik katman:** `axe-core` ve doğrudan DOM ölçümleri.
+2. **Yorumsal katman:** Maskelenmiş, numaralandırılmış kanıt paketini Don Norman'ın altı ilkesine göre değerlendiren Gemini API.
+
+Temel kural: **Kanıtı olmayan bulgu kullanıcıya gösterilmez.**
+
+## Kurulum
+
+1. Chrome'da `chrome://extensions` adresini açın.
+2. Sağ üstteki **Geliştirici modu** seçeneğini açın.
+3. **Paketlenmemiş öğe yükle** düğmesine basın.
+4. `evidence-ux-auditor` klasörünü seçin.
+5. Denetlemek istediğiniz herkese açık sayfayı açın.
+6. Araç çubuğundaki uzantı simgesine tıklayın. Rapor Chrome yan panelinde açılır.
+7. İlk analizde Chrome'un gösterdiği **site verilerini okuma/değiştirme** izin penceresini onaylayın. Bu izin, denetim kodunu açık web sayfasına yükleyebilmek için gereklidir.
+
+Chrome sistem sayfaları, Chrome Web Mağazası ve `file://` sayfaları güvenlik nedeniyle denetlenemez.
+
+## Kullanım
+
+### Yalnızca deterministik analiz
+
+**Deterministik analizi çalıştır** düğmesine basın. Bu işlem LLM'e veya başka bir sunucuya veri göndermez.
+
+Site erişimi kurulum sırasında otomatik olarak verilmez; ilk analiz tıklamasında Chrome tarafından açıkça istenir. İzin yalnızca uzantının sayfadaki DOM'u yerel olarak ölçebilmesini sağlar. Deterministik analizde sayfa verisi ağ üzerinden gönderilmez.
+
+### Norman / Gemini analizi
+
+1. [Google AI Studio](https://aistudio.google.com/apikey) üzerinden ücretsiz katmana uygun bir Gemini API anahtarı oluşturun.
+2. **Norman / Gemini ayarları** bölümünü açın.
+3. Gemini API anahtarınızı girip **Oturumda tut** düğmesine basın.
+4. Sayfanın herkese açık olduğunu belirten onay kutusunu işaretleyin.
+5. **Tam analiz: Deterministik + Norman** düğmesine basın.
+
+API anahtarı yalnızca `chrome.storage.session` içinde bellekte tutulur. Uzantı yeniden yüklendiğinde, devre dışı bırakıldığında veya tarayıcı yeniden başlatıldığında silinir. Anahtar kaynak koduna, JSON raporuna veya kalıcı depolamaya yazılmaz.
+
+> Bu doğrudan tarayıcı API bağlantısı bir prototip tercihidir. Dağıtılan üretim sürümünde kısa ömürlü kimlik bilgisi veya güvenilir bir sunucu aracısı kullanılmalıdır.
+
+Gemini ücretsiz katmanında gönderilen içerik Google ürünlerini geliştirmek için kullanılabilir. Bu nedenle uzantı yalnızca herkese açık, maskelenmiş kanıt paketini gönderir ve hassas sayfalarda LLM katmanını engeller.
+
+Varsayılan model `gemini-3.8-flash`, düşük kaynak seçeneği ise `gemini-3.5-flash-lite` modelidir. Ücretsiz katman limitleri ve kullanılabilir modeller Google tarafından değiştirilebilir; güncel koşullar için [Gemini API fiyatlandırmasını](https://ai.google.dev/gemini-api/docs/pricing) kontrol edin.
+
+## Deterministik kontroller
+
+İlk sürüm şu alanları denetler:
+
+- WCAG 2.2 AA renk kontrastı
+- Eksik veya geçersiz görsel alternatif metni
+- Etiketsiz form alanları
+- Erişilebilir adı olmayan bağlantı, düğme ve seçim alanları
+- Geçersiz veya eksik sayfa dili
+- Belge başlığı ve başlık sırası
+- 24×24 CSS pikselin altındaki etkileşim hedefleri
+
+24×24 kontrolünde paragraf veya liste içinde bulunan satır içi metin bağlantıları, WCAG 2.5.8'in satır içi istisnası nedeniyle otomatik olarak kapsam dışı bırakılır. Diğer istisnalar otomatik olarak kesin biçimde belirlenemediği için bu bulgular manuel doğrulama gerektirebilir.
+
+`axe-core` yalnızca otomatik tespit edilebilen erişilebilirlik sorunlarını yakalar. Temiz sonuç, sayfanın WCAG uyumlu olduğunu kanıtlamaz.
+
+## Norman ilkeleri
+
+Yorumsal katman şu altı ilkeyi ayrı ayrı 0–100 arasında puanlar:
+
+- Görünürlük
+- Geri Bildirim
+- Kısıtlar
+- Eşleme
+- Tutarlılık
+- Sağlarlık / Affordance
+
+LLM'e sayfanın tamamı veya ekran görüntüsü gönderilmez. Gönderilen kanıt paketi en fazla 80 görünür arayüz öğesinden oluşur:
+
+- Kanıt kimliği (`E001` gibi)
+- CSS seçici
+- Etiket ve ARIA rolü
+- Maskelenmiş erişilebilir ad ve kısa görünür metin
+- Boyut ve viewport konumu
+- Temel sunum sinyalleri
+- Form değeri içermeyen HTML taslağı
+
+LLM bulgusu geçerli bir kanıt kimliği taşımıyorsa veya seçici analiz sonunda DOM'da bulunamıyorsa reddedilir. Rapor, ham bulgu sayısı ile reddedilen bulgu oranını ayrıca içerir.
+
+## Skor formülü
+
+### Şiddet katsayıları
+
+| Şiddet | Katsayı |
+|---|---:|
+| Kritik | 30 |
+| Yüksek | 20 |
+| Orta | 10 |
+| Düşük | 5 |
+
+Aynı kuralın çok sayıda örneği, büyük sayfaları orantısız biçimde cezalandırmamak için logaritmik olarak doygunlaştırılır:
+
+```text
+Kural cezası = min(50, şiddet_katsayısı × (1 + min(2, log2(örnek_sayısı))))
+Kategori skoru = max(0, 100 − kategorideki kural cezalarının toplamı)
+```
+
+Deterministik skor, beş kategorinin ortalaması ile en zayıf kategoriyi birleştirir. En zayıf kategorinin ayrıca ağırlıklandırılması, tek bir kritik erişilebilirlik alanının diğer temiz kategoriler içinde kaybolmasını önler:
+
+```text
+Kategori ortalaması = Ortalama(Görsel, İçerik, Formlar, Etkileşim, Semantik)
+Deterministik = Kategori ortalaması × 0,60 + En zayıf kategori × 0,40
+```
+
+Norman skoru, geçerli puan üretilen altı ilkenin ortalamasıdır:
+
+```text
+Norman = Ortalama(altı Norman ilkesi)
+```
+
+İki katman da çalıştırıldığında:
+
+```text
+Toplam = Deterministik × 0,60 + Norman × 0,40
+```
+
+Deterministik katmana daha yüksek ağırlık verilmesinin nedeni tekrarlanabilir, doğrudan ölçülebilir ve daha düşük yorum belirsizliğine sahip olmasıdır. Gemini çalıştırılmamışsa toplam alanında yalnızca deterministik skor gösterilir ve raporda bu açıkça belirtilir.
+
+## Bulgu kanıt modeli
+
+Her görünür bulgu şunları içerir:
+
+- Kaynak: deterministik veya Norman
+- CSS seçici
+- İhlal edilen WCAG kuralı veya Norman ilkesi
+- Kritik / Yüksek / Orta / Düşük şiddeti
+- Ölçülen değer
+- Beklenen değer veya davranış
+- Somut düzeltme önerisi
+- **Sayfada göster** düğmesi
+
+Sayfada göster düğmesi ilgili öğeyi görünür alana getirip geçici bir çerçeveyle vurgular. Form doldurmaz, bağlantıya tıklamaz ve sayfaya veri göndermez.
+
+## Mimari
+
+```text
+┌──────────────────────── Chrome Side Panel ────────────────────────┐
+│  Kontrol → Skor → Kanıt listesi → JSON dışa aktarma              │
+└───────────────┬──────────────────────────────┬────────────────────┘
+                │ chrome.scripting             │ açık kullanıcı onayı
+                ▼                              ▼
+┌──────────────────────────┐       ┌───────────────────────────────┐
+│ Aktif sayfa / isolated   │       │ Gemini GenerateContent API   │
+│ world                    │       │ Yalnızca maskelenmiş kanıt   │
+│                          │       └───────────────┬───────────────┘
+│ • axe-core 4.14.0        │                       │ JSON bulguları
+│ • DOM ölçümleri          │                       ▼
+│ • Risk ön kontrolü       │       ┌───────────────────────────────┐
+│ • CSS seçici üretimi     │◀──────│ Kanıt kimliği + DOM doğrulama│
+│ • Highlight katmanı      │       │ Geçersiz bulgular reddedilir │
+└──────────────────────────┘       └───────────────────────────────┘
+```
+
+## Gizlilik ve güvenlik
+
+- Form değerleri okunmaz veya toplanmaz.
+- Tuş vuruşu dinleyicisi bulunmaz.
+- Ekran görüntüsü Gemini API'ye gönderilmez.
+- URL sorgu parametreleri kanıt paketine dahil edilmez.
+- E-posta, telefon, 11 haneli kimlik benzeri sayı ve kart numarası benzeri diziler maskelenir.
+- Şifre alanı, çıkış düğmesi veya hesap/ödeme/hasta/randevu yolu bulunan sayfalarda LLM katmanı otomatik engellenir.
+- Engellenen sayfalarda deterministik analiz cihaz içinde çalışabilir; dışarı veri gönderilmez.
+- Sayfalara otomatik tıklama, form doldurma veya form gönderimi yapılmaz.
+- Sayfa içeriği güvenilmeyen veri kabul edilir; LLM istemindeki talimatları değiştiremez.
+
+Risk algılama kasıtlı olarak muhafazakârdır. Oturum açılmış durumu yalnızca DOM ve URL'den yüzde yüz güvenilir biçimde anlamak mümkün değildir. Şüpheli sayfalarda LLM analizini kullanmayın.
+
+## JSON raporu
+
+Rapor aşağıdaki bölümleri içerir:
+
+- Sayfa bilgileri
+- Skor formülü ve katsayılar
+- Deterministik kategori skorları
+- Norman ilke skorları
+- `axe-core` sürümü ve test istatistikleri
+- Tüm kanıtlı bulgular
+- Halüsinasyon kontrol istatistikleri
+- Gizlilik beyanları
+
+API anahtarı rapora hiçbir zaman dahil edilmez.
+
+## Bilinen sınırlamalar
+
+- Shadow DOM ve çapraz kökenli iframe içindeki öğeler her zaman vurgulanamayabilir.
+- Otomatik erişilebilirlik testleri manuel klavye ve ekran okuyucu testinin yerini tutmaz.
+- LLM sonucu model sürümüne rağmen küçük farklılıklar gösterebilir; tutarlılık testi ayrıca yapılmalıdır.
+- Risk algılama, oturum açılmış durumu kesin olarak kanıtlayamaz.
+- Dinamik sayfada analizden sonra DOM değişirse eski seçici artık bulunamayabilir.
+- Norman analizi yalnızca toplanan görünür kanıtlarla sınırlıdır; gerçek kullanıcı araştırmasının yerine geçmez.
+
+## Bağımlılık
+
+- [`axe-core` 4.14.0](https://www.npmjs.com/package/axe-core), Mozilla Public License 2.0. Lisans metni `AXE-LICENSE.txt` dosyasındadır.

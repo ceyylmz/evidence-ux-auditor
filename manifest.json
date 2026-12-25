@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Evidence UX Auditor",
+  "version": "1.1.1",
+  "description": "Web sayfalarını deterministik kontroller ve Gemini destekli, kanıt-kısıtlı Norman değerlendirmesiyle denetler.",
+  "minimum_chrome_version": "114",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Evidence UX Auditor'ı aç" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src https://generativelanguage.googleapis.com"
+  }
+}
