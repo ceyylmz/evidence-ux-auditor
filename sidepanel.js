@@ -6,6 +6,8 @@ const severityColor = { critical: '#ff3d58', high: '#ff6474', medium: '#ffc857',
 const categoryNames = { visual: 'Görsel / Kontrast', content: 'Alternatif İçerik', forms: 'Formlar', interaction: 'Etkileşim', semantics: 'Semantik Yapı' };
 const LLM_RUNS = 3;
 const DEVIATION_LIMIT = 10;
+const RETRY_WAITS = [4, 10, 25];
+const RETRY_STATUS = [429, 500, 503];
 const normanPrinciples = ['Görünürlük', 'Geri Bildirim', 'Kısıtlar', 'Eşleme', 'Tutarlılık', 'Sağlarlık / Affordance'];
 
 document.addEventListener('DOMContentLoaded', init);
@@ -130,10 +132,21 @@ async function runNormanAudit(evidencePack, apiKey) {
   const runs = []; const errors = [];
   for (let index = 1; index <= LLM_RUNS; index += 1) {
     setProgress(true, `Norman değerlendirmesi ${index}/${LLM_RUNS}`, `${evidencePack.evidence.length} kanıt Gemini tarafından altı ilkeye göre değerlendiriliyor…`);
-    try { runs.push(await requestNormanRun(evidencePack, apiKey)); } catch (error) { errors.push(`${index}. tekrar: ${error.message}`); }
+    try { runs.push(await requestWithRetry(evidencePack, apiKey, index)); } catch (error) { errors.push(`${index}. tekrar: ${error.message}`); }
   }
   if (!runs.length) throw new Error(errors[0]);
   return combineRuns(runs, errors);
+}
+
+// Yoğunluk (503) ve kısa süreli kota (429) hatalarında artan aralıklarla yeniden denenir.
+async function requestWithRetry(evidencePack, apiKey, index) {
+  for (let attempt = 0; ; attempt += 1) {
+    try { return await requestNormanRun(evidencePack, apiKey); } catch (error) {
+      if (!RETRY_STATUS.includes(error.status) || attempt >= RETRY_WAITS.length) throw error;
+      setProgress(true, `Norman değerlendirmesi ${index}/${LLM_RUNS}`, `Gemini yoğun (${error.status}); ${RETRY_WAITS[attempt]} saniye sonra yeniden denenecek…`);
+      await new Promise((resolve) => setTimeout(resolve, RETRY_WAITS[attempt] * 1000));
+    }
+  }
 }
 
 function median(values) {
@@ -152,15 +165,21 @@ function combineRuns(runs, errors) {
     const closest = score === null ? items.find((item) => item.score === null) : items.filter((item) => item.score !== null).sort((a, b) => Math.abs(a.score - score) - Math.abs(b.score - score))[0];
     return { principle: name, score, rationale: closest.rationale, runScores: items.map((item) => item.score), deviation: spread(scores) };
   });
-  // Yalnızca tekrarların çoğunluğunda aynı kanıt + ilke çiftiyle görülen bulgular gösterilir.
+  // Yalnızca tekrarların çoğunluğunda aynı öğe için görülen bulgular gösterilir. Model aynı sorunu
+  // farklı ilkelere yazabildiği için ilke eşleşmesi aranmaz; en çok kullanılan ilke seçilir.
   const groups = new Map();
   runs.forEach((run, runIndex) => run.findings.forEach((finding) => {
-    const key = `${finding.evidence.evidenceId}|${finding.principle}`;
-    if (!groups.has(key)) groups.set(key, { finding, seen: new Set() });
-    groups.get(key).seen.add(runIndex);
+    const key = finding.evidence.evidenceId;
+    if (!groups.has(key)) groups.set(key, { items: [], seen: new Set() });
+    groups.get(key).items.push(finding); groups.get(key).seen.add(runIndex);
   }));
   const stable = [...groups.values()].filter((group) => group.seen.size >= needed);
-  const findings = stable.map((group, index) => ({ ...group.finding, id: `llm-${group.finding.evidence.evidenceId}-${index + 1}`, seenInRuns: group.seen.size }));
+  const findings = stable.map((group, index) => {
+    const principleVotes = {};
+    group.items.forEach((item) => { principleVotes[item.principle] = (principleVotes[item.principle] || 0) + 1; });
+    const finding = group.items.reduce((best, item) => (principleVotes[item.principle] > principleVotes[best.principle] ? item : best));
+    return { ...finding, id: `llm-${finding.evidence.evidenceId}-${index + 1}`, seenInRuns: group.seen.size, principleVotes };
+  });
   const total = (key) => runs.reduce((sum, run) => sum + run.hallucinationControl[key], 0);
   const raw = total('rawFindingCount'); const rejected = total('rejectedFindingCount');
   const runScores = runs.map((run) => run.score);
@@ -227,7 +246,7 @@ async function requestNormanRun(evidencePack, apiKey) {
     })
   });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(`Gemini API hatası (${response.status}): ${body.error?.message || 'Yanıt alınamadı.'}`);
+  if (!response.ok) throw Object.assign(new Error(`Gemini API hatası (${response.status}): ${body.error?.message || 'Yanıt alınamadı.'}`), { status: response.status });
   const text = (body.candidates?.[0]?.content?.parts || []).map((part) => part.text || '').join('\n');
   if (body.candidates?.[0]?.finishReason === 'MAX_TOKENS') throw new Error('Gemini yanıtı uzunluk sınırında kesildi; sonuç kullanılmadı.');
   if (!text) throw new Error('Gemini yanıt üretmedi veya yanıt güvenlik filtresince engellendi.');
