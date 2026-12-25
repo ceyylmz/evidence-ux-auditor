@@ -52,10 +52,12 @@ Varsayılan model `gemini-3.8-flash`, düşük kaynak seçeneği ise `gemini-3.5
 - Etiketsiz form alanları
 - Erişilebilir adı olmayan bağlantı, düğme ve seçim alanları
 - Geçersiz veya eksik sayfa dili
-- Belge başlığı ve başlık sırası
+- Belge başlığı (WCAG 2.4.2) ve başlık sırası (axe-core en iyi uygulama kuralı; tek başına WCAG ihlali değildir)
 - 24×24 CSS pikselin altındaki etkileşim hedefleri
 
-24×24 kontrolünde paragraf veya liste içinde bulunan satır içi metin bağlantıları, WCAG 2.5.8'in satır içi istisnası nedeniyle otomatik olarak kapsam dışı bırakılır. Diğer istisnalar otomatik olarak kesin biçimde belirlenemediği için bu bulgular manuel doğrulama gerektirebilir.
+24×24 kontrolü axe-core'un `target-size` kuralıyla yapılır. Kural, WCAG 2.5.8'in satır içi metin ve yeterli boşluk istisnalarını hesaba katar; küçük ama çevresinde yeterli boşluk olan hedefler bulgu sayılmaz.
+
+axe-core'un bulduğu ancak bu listenin dışında kalan ihlallerin kural adları raporda `stats.axeViolationsOutsideScope` alanında yazılır; skora girmez.
 
 `axe-core` yalnızca otomatik tespit edilebilen erişilebilirlik sorunlarını yakalar. Temiz sonuç, sayfanın WCAG uyumlu olduğunu kanıtlamaz.
 
@@ -70,7 +72,7 @@ Yorumsal katman şu altı ilkeyi ayrı ayrı 0–100 arasında puanlar:
 - Tutarlılık
 - Sağlarlık / Affordance
 
-LLM'e sayfanın tamamı veya ekran görüntüsü gönderilmez. Gönderilen kanıt paketi en fazla 80 görünür arayüz öğesinden oluşur:
+LLM'e sayfanın tamamı veya ekran görüntüsü gönderilmez. Gönderilen kanıt paketi en fazla 80 arayüz öğesinden oluşur. Öğeler form, düğme, durum mesajı, başlık, sayfa bölgesi ve bağlantı kotalarıyla, ana içerik öncelikli seçilir; böylece paketi üst menü doldurmaz. Her öğe için şunlar gönderilir:
 
 - Kanıt kimliği (`E001` gibi)
 - CSS seçici
@@ -78,9 +80,23 @@ LLM'e sayfanın tamamı veya ekran görüntüsü gönderilmez. Gönderilen kanı
 - Maskelenmiş erişilebilir ad ve kısa görünür metin
 - Boyut ve viewport konumu
 - Temel sunum sinyalleri
-- Form değeri içermeyen HTML taslağı
+- Form değeri ve sorgu parametresi içermeyen, izin listesindeki özniteliklerden oluşan HTML taslağı
+- Sayfa düzeyinde sayımlar (zorunlu alan, canlı bölge, ilerleme göstergesi vb.); bunlar yalnızca bağlamdır
 
-LLM bulgusu geçerli bir kanıt kimliği taşımıyorsa veya seçici analiz sonunda DOM'da bulunamıyorsa reddedilir. Rapor, ham bulgu sayısı ile reddedilen bulgu oranını ayrıca içerir.
+Paket statik tek bir anlık görüntüdür. Model bir ilkeyi değerlendirecek kanıt bulamazsa puan yerine `null` döndürür ve ilke "—" olarak gösterilir. Bu durum özellikle Geri Bildirim ilkesinde beklenir.
+
+### Tekrar ve kararlılık
+
+Gemini 3.8 Flash `temperature` ayarını dikkate almaz; bu nedenle kararlılık tekrar ile sağlanır. Aynı kanıt paketi üç kez değerlendirilir:
+
+- İlke skoru, puanların medyanıdır; tekrarların çoğunluğu puan vermemişse `null` olur.
+- Bulgu, aynı kanıt ve ilke çiftiyle tekrarların çoğunluğunda görülürse gösterilir.
+- Skor sapması (en yüksek − en düşük) ve en yüksek ilke sapması panelde ve `llm.consistency` alanında yazılır; 10 puan sınırı aşılırsa belirtilir.
+- Her tekrarın sonucu raporda `llm.runs` altında saklanır.
+
+Her tam analiz üç API isteği kullanır. Tekrarların bir kısmı başarısız olursa analiz tamamlananlarla sürer ve hatalar raporda yazılır.
+
+LLM bulgusu geçerli bir kanıt kimliği taşımıyorsa veya seçici analiz sonunda DOM'da bulunamıyorsa reddedilir. Rapor, ham bulgu sayısı ile reddedilen bulgu oranını ayrıca içerir. Bu denetim yalnızca öğenin var olduğunu kanıtlar; yorumun doğruluğu elle kontrol edilmelidir.
 
 ## Skor formülü
 
@@ -107,10 +123,11 @@ Kategori ortalaması = Ortalama(Görsel, İçerik, Formlar, Etkileşim, Semantik
 Deterministik = Kategori ortalaması × 0,60 + En zayıf kategori × 0,40
 ```
 
-Norman skoru, geçerli puan üretilen altı ilkenin ortalamasıdır:
+Norman skoru, puanlanabilen ilkelerin ortalamasıdır. Kanıtı olmayan ilke hesaba katılmaz:
 
 ```text
-Norman = Ortalama(altı Norman ilkesi)
+İlke skoru = Medyan(üç tekrarın puanları)
+Norman = Ortalama(puanlanabilen ilkeler)
 ```
 
 İki katman da çalıştırıldığında:
@@ -158,12 +175,14 @@ Sayfada göster düğmesi ilgili öğeyi görünür alana getirip geçici bir ç
 
 ## Gizlilik ve güvenlik
 
-- Form değerleri okunmaz veya toplanmaz.
+- Form alanlarının, `contenteditable` bölgelerin ve seçim listelerinin içeriği rapora veya LLM'e alınmaz. Yalnızca düğme türündeki `input` öğelerinin etiketi okunur.
 - Tuş vuruşu dinleyicisi bulunmaz.
 - Ekran görüntüsü Gemini API'ye gönderilmez.
-- URL sorgu parametreleri kanıt paketine dahil edilmez.
+- URL ve bağlantı sorgu parametreleri kanıt paketine veya JSON raporuna dahil edilmez.
+- Rapor kalıcı depolamaya yazılmaz; yalnızca kullanıcı dışa aktarırsa kaydedilir.
+- LLM onayı sayfaya özeldir; sekme değişince veya sayfa yeniden yüklenince kaldırılır.
 - E-posta, telefon, 11 haneli kimlik benzeri sayı ve kart numarası benzeri diziler maskelenir.
-- Şifre alanı, çıkış düğmesi veya hesap/ödeme/hasta/randevu yolu bulunan sayfalarda LLM katmanı otomatik engellenir.
+- Şifre veya T.C. kimlik no alanı, çıkış düğmesi ya da adresinde giriş/hesap/ödeme/hasta/randevu/tahlil gibi bir kelime bulunan sayfalarda LLM katmanı otomatik engellenir.
 - Engellenen sayfalarda deterministik analiz cihaz içinde çalışabilir; dışarı veri gönderilmez.
 - Sayfalara otomatik tıklama, form doldurma veya form gönderimi yapılmaz.
 - Sayfa içeriği güvenilmeyen veri kabul edilir; LLM istemindeki talimatları değiştiremez.
@@ -185,11 +204,18 @@ Rapor aşağıdaki bölümleri içerir:
 
 API anahtarı rapora hiçbir zaman dahil edilmez.
 
+## Doğrulama sonuçları
+
+Henüz yapılmadı. Üç sitenin raporu, tutarlılık sapması, manuel karşılaştırma tablosu, halüsinasyon oranı ile Büyükanne ve Gece 3 testlerinin sonuçları buraya eklenecektir. Teknik testler `TESTING.md` dosyasındadır.
+
 ## Bilinen sınırlamalar
 
 - Shadow DOM ve çapraz kökenli iframe içindeki öğeler her zaman vurgulanamayabilir.
 - Otomatik erişilebilirlik testleri manuel klavye ve ekran okuyucu testinin yerini tutmaz.
-- LLM sonucu model sürümüne rağmen küçük farklılıklar gösterebilir; tutarlılık testi ayrıca yapılmalıdır.
+- Medyan, LLM sapmasını azaltır ama ortadan kaldırmaz.
+- Hover, odak, yükleme ve form hata durumları gözlemlenmez; Geri Bildirim ilkesi çoğu sayfada puanlanamayabilir.
+- Kişi adı gibi sayfada düz metin olarak görünen kişisel veriler otomatik tanınamaz; yalnızca herkese açık sayfalar analiz edilmelidir.
+- Herkese açık randevu sayfalarında da LLM katmanı güvenlik nedeniyle engellenir; yalnızca deterministik analiz çalışır.
 - Risk algılama, oturum açılmış durumu kesin olarak kanıtlayamaz.
 - Dinamik sayfada analizden sonra DOM değişirse eski seçici artık bulunamayabilir.
 - Norman analizi yalnızca toplanan görünür kanıtlarla sınırlıdır; gerçek kullanıcı araştırmasının yerine geçmez.

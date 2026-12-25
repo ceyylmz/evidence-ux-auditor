@@ -2,6 +2,8 @@
 
 Bu dosya ürün doğrulama raporu değildir; teslim öncesi teknik smoke test sonuçlarını kaydeder. Sağlık, e-ticaret ve kamu sitelerindeki gerçek doğrulama çalışması ayrıca yapılmalıdır.
 
+> 1-4. bölümler v1.1.1 sürümünde kaydedilmiştir. v1.2.0 sonuçları 5. bölümdedir; kurallar değiştiği için iki sürümün skorları karşılaştırılmamalıdır.
+
 ## 1. Sentetik deterministik test
 
 Bilinçli olarak aşağıdaki hataları içeren yerel bir HTML fixture Chromium üzerinde analiz edildi:
@@ -56,8 +58,26 @@ Güncel sentetik sonuç 82/100'dür. Bu değişiklik README'deki formüle yansı
 - `background.js`, `page-auditor.js` ve `sidepanel.js` Node sözdizimi kontrolünden geçti.
 - Yan panel 430 px genişliğinde Chromium ile görsel olarak render edildi.
 
+## 5. v1.2.0 uçtan uca test
+
+Eklenti Chromium'a yüklendi ve sentetik bir sayfada çalıştırıldı. Gemini yanıtı taklit edildi; gerçek API çağrısı yapılmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| Form, `textarea`, `contenteditable`, `select`, `data-*`, sorgu parametresi ve telefon bağlantısı içeriği | LLM paketinde ve raporda yok |
+| Onay kutusu işaretlenmeden tam analiz | LLM isteği gönderilmedi |
+| `/randevu-al`, `/e-randevu/`, `/tahlil-sonuclari`, `/hesap`, `/uyelik/giris-yap` | LLM engellendi |
+| `/`, `/hastane/bolumler`, `/hastaliklar/grip`, `/urun/123` | Engellenmedi |
+| Ekran dışındaki öğeyi vurgulama, ardından kaydırma | Çerçeve öğenin üzerinde kaldı |
+| Atlanan başlık seviyesi (`h1` → `h4`) | Yakalandı |
+| 20×20 px, çevresi boş düğme / 12×12 px bitişik düğmeler | Bulgu yok / yakalandı |
+| 120 menü bağlantılı sayfada kanıt paketi | Ana içerikteki form, düğme ve başlıklar pakete girdi |
+| Üç farklı taklit yanıt | Medyan, sapma ve sınır aşımı doğru hesaplandı |
+| İki tekrar kota hatası verdiğinde | Kalan tekrarla tamamlandı, sapma "ölçülemedi" yazıldı |
+
 ## Henüz yapılmayanlar
 
+- Gerçek Gemini API anahtarıyla deneme
 - Üç gerçek sitede rapor üretimi
 - Aynı sayfada üç LLM tekrarının sapma ölçümü
 - Klavye ve ekran okuyucu ile manuel görev
